@@ -1,21 +1,20 @@
 import React from "react";
 import { Img, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
-import { atPct, atWord, GemMascot, SceneData, Style1Canvas, Style1Subtitle } from "../components/Shared";
+import { atPct, atWord, SceneData, Style1Canvas, Style1Subtitle } from "../components/Shared";
+import { SketchShockBurst } from "../components/SketchProps";
 import { CascadePopSfx, CounterTicksSfx, SfxCue } from "../components/Sfx";
 import { MacCursor, StudioGlyph, StudioIconNode } from "../components/StudioIcons";
 
-// SCENE 1 (Style 1): Shaded Mascot !!! + Staggered Rich Multi-Color Electron/Chrome/Linux Nodes + Burning DDR RAM Card
+// SCENE 1 (Style 1): Ink Shock Burst !!! + Staggered Rich Multi-Color Electron/Chrome/Linux Nodes + Burning DDR RAM Card
 export const Scene01PainPoint: React.FC<{ scene: SceneData }> = ({ scene }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
 
-  const mascotPop = spring({ frame, fps, config: { damping: 14, stiffness: 180 } });
   const n1 = spring({ frame: frame - 32, fps, config: { damping: 13, stiffness: 185 } });
   const n2 = spring({ frame: frame - 46, fps, config: { damping: 13, stiffness: 185 } });
   const n3 = spring({ frame: frame - 60, fps, config: { damping: 13, stiffness: 185 } });
   const ramBarPop = spring({ frame: frame - 76, fps, config: { damping: 15, stiffness: 170 } });
   const ramFill = interpolate(frame, [85, 138], [14, 93], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
-  const bob = Math.sin(frame * 0.11) * 5;
 
   return (
     <Style1Canvas>
@@ -62,9 +61,20 @@ export const Scene01PainPoint: React.FC<{ scene: SceneData }> = ({ scene }) => {
           />
         </svg>
 
-        {/* Central DuyGem 2D Gemini Mascot with !!! alert */}
-        <div style={{ position: "absolute", top: 26, left: "50%", transform: "translateX(-50%)" }}>
-          <GemMascot scale={interpolate(mascotPop, [0, 1], [0.4, 1.05])} alert={frame > 18} bobOffset={bob} />
+        {/* v6.0: hand-drawn ink shock burst replaces the banned mascot */}
+        <div
+          style={{
+            position: "absolute",
+            top: 26,
+            left: "50%",
+            transform: "translateX(-50%)",
+            display: "flex",
+            flexDirection: "column",
+            alignItems: "center",
+          }}
+        >
+          <SketchShockBurst size={150} enterFrame={0} />
+          <div style={{ fontSize: 64, fontWeight: 900, color: "#D9483B", marginTop: -12 }}>!!!</div>
         </div>
 
         {/* 3 Rich Multi-Color Studio Icon Nodes */}
@@ -448,12 +458,11 @@ export const Scene11CrossPlatform: React.FC<{ scene: SceneData }> = ({ scene }) 
   );
 };
 
-// SCENE 12 (Style 1): Happy Mascot + Live Cursor Clicking Follow + Pulsing Shaded Heart + Outro Studio Chord
+// SCENE 12 (Style 1): Live Cursor Clicking Follow + Pulsing Shaded Heart + Outro Studio Chord
 export const Scene12OutroCTA: React.FC<{ scene: SceneData }> = ({ scene }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
 
-  const mascotPop = spring({ frame, fps, config: { damping: 13, stiffness: 170 } });
   const followPop = spring({ frame: frame - 26, fps, config: { damping: 14, stiffness: 185 } });
   const heartPop = spring({ frame: frame - 52, fps, config: { damping: 12, stiffness: 180 } });
   const repoPop = spring({ frame: frame - 68, fps, config: { damping: 15, stiffness: 170 } });
@@ -463,7 +472,6 @@ export const Scene12OutroCTA: React.FC<{ scene: SceneData }> = ({ scene }) => {
   const cursorY = interpolate(frame, [26, 42, 72], [490, 355, 510], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
   const cursorOpacity = interpolate(frame, [24, 30, 66, 78], [0, 1, 1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
   const heartPulse = 1 + Math.sin(frame * 0.24) * 0.1;
-  const bob = Math.sin(frame * 0.13) * 6;
 
   return (
     <Style1Canvas>
@@ -508,9 +516,6 @@ export const Scene12OutroCTA: React.FC<{ scene: SceneData }> = ({ scene }) => {
             </svg>
           </div>
         </div>
-
-        {/* Happy Bouncing DuyGem 2D Gemini Mascot */}
-        <GemMascot scale={mascotPop * 1.24} mood="happy" bobOffset={bob} />
 
         {/* Clean Repo Summary Pill with Glossy OpenNOW Badge */}
         <div

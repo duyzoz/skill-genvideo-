@@ -89,7 +89,7 @@ def main():
     sfx_dir = STUDIO_DIR / "public" / "sfx"
     wavs = list(sfx_dir.glob("*.wav")) if sfx_dir.exists() else []
     has_bgm = (sfx_dir / "bgm_forensic_clockwork.wav").exists()
-    all_ok &= check("52 Foley SFX + BGM WAVs", len(wavs) >= 55 and has_bgm, f"{len(wavs)} wavs in {sfx_dir}")
+    all_ok &= check("52 Foley SFX + 1 BGM WAV", len(wavs) >= 53 and has_bgm, f"{len(wavs)} wavs in {sfx_dir}")
 
     # 6. Remotion node_modules + TypeScript check
     has_nm = (STUDIO_DIR / "node_modules").exists()

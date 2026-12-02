@@ -1,14 +1,37 @@
 import React from "react";
 import { Img, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 import { Check, CheckCircle2, Play, Sparkles, Star } from "lucide-react";
-import { EDITORIAL_COLORS, EDITORIAL_FONTS } from "./EditorialDesktop";
 import { MacCursor } from "./StudioIcons";
 import { CounterTicksSfx, SfxCue, TypingSfx } from "./Sfx";
 
+// Editorial palette / type scale (moved here from the deleted
+// `EditorialDesktop.tsx`; values unchanged so existing recipe visuals
+// render identically). Also exported from `Shared.tsx` for other scenes.
+export const EDITORIAL_COLORS = {
+  creamTop: "#F7F3EA",
+  creamBottom: "#EDE5D7",
+  forest: "#122B24",
+  terracotta: "#D9483B",
+  sageBg: "#E3ECE7",
+  sageBorder: "#BDD0C6",
+  honeyBg: "#F4D182",
+  honeyBorder: "#D9A84B",
+  ink: "#0F172A",
+  mutedInk: "#64748B",
+  warmMuted: "#78716C",
+  darkChrome: "#161B22",
+};
+
+export const EDITORIAL_FONTS = {
+  display: "'Playfair Display', Georgia, serif",
+  sans: "'Be Vietnam Pro', 'Segoe UI', -apple-system, sans-serif",
+  mono: "'JetBrains Mono', Consolas, monospace",
+};
+
 /**
- * Peak v4.0 Reusable Motion Shot Recipes Library (@Duyvibecoding × Gemini).
+ * Peak v4.0 Reusable Motion Shot Recipes Library (@Duyvibecoding).
  * Captures ALL 12 signature interactive animation recipes from Reference Video #5
- * harmonized seamlessly inside the bright white `EditorialMacWindow` aesthetic!
+ * harmonized seamlessly inside the bright white editorial aesthetic!
  */
 
 // 1. GitHubBlurCounterHero — Blurred Real Web/Repo Backdrop + Giant Rolling Counter + Spinning Star

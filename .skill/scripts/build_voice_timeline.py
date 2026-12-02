@@ -319,7 +319,7 @@ def main():
 
     script_items = sorted(script_items, key=lambda x: int(x["id"]))
     clips = []
-    # Lead pad of 0.30s (~9f) lets macOS SuckWindow expand cleanly right as voice opens!
+    # Lead pad of 0.30s (~9f) so the opening visual settles right as voice opens.
     lead_pad_sec = 0.24
     cur_sec = 0.0
     scenes_meta = []

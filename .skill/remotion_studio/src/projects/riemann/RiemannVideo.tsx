@@ -36,7 +36,7 @@ export const RiemannSingularityVideo: React.FC = () => {
       {/* Primary Female Narration (vi-vn-tutor-8, 1.0x natural speed) */}
       <Audio src={staticFile("riemann/voice_only.mp3")} volume={1.0} />
       {/* 1-of-1 Signature v6.0 BGM: 96 BPM D-Dorian Felt-Piano + Kalimba + Swiss Clockwork */}
-      <Audio src={staticFile("sfx/bgm_forensic_clockwork.wav")} volume={0.14} loop />
+      <Audio src={staticFile("sfx/bgm_forensic_clockwork.wav")} volume={0.13} loop />
       {scenes.map((scene, idx) => {
         const Comp = SCENE_COMPONENTS[idx];
         if (!Comp) return null;

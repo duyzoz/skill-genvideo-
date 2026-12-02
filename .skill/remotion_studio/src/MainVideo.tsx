@@ -34,12 +34,21 @@ const SCENE_COMPONENTS: Record<number, React.FC<{ scene: SceneData }>> = {
   12: Scene12OutroCTA,
 };
 
+/**
+ * v6.0: narration audio comes from the timeline config (`audio` field, a path
+ * relative to `public/`, e.g. `"opennow/voice_only.mp3"`).
+ * The generic template timeline sets `"audio": null`, so NO wrong-project
+ * audio is ever played by default. `build_voice_timeline.py` writes the real
+ * `audio` value when it generates a project timeline.
+ */
+const TIMELINE_AUDIO = (timeline as { audio?: string | null }).audio ?? null;
+
 export const MainVideo: React.FC = () => {
   const scenes = timeline.scenes as SceneData[];
 
   return (
-    <AbsoluteFill style={{ background: "#F4F4F5" }}>
-      <Audio src={staticFile("opennow/voice_only.mp3")} volume={1.0} />
+    <AbsoluteFill style={{ background: "linear-gradient(180deg, #F3EBD3 0%, #E6DAC0 100%)" }}>
+      {TIMELINE_AUDIO ? <Audio src={staticFile(TIMELINE_AUDIO)} volume={1.0} /> : null}
       {scenes.map((sc) => {
         const Comp = SCENE_COMPONENTS[sc.id];
         if (!Comp) return null;

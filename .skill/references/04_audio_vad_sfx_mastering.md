@@ -12,7 +12,7 @@
   ```
 - **3-Tier Autonomous Cascade (`--engine auto`, default)**:
   1. **Tier 1 (Gemini Interactions TTS)**: `gemini-3.8-flash-tts` / `vi-vn-tutor-8` (via `GEMINI_API_KEY` in `.skill/.env`).
-  2. **Tier 2 (Standard Google AI Studio Fallback)**: `gemini-2.5-flash-preview-tts` / `generate_content(AUDIO)` (works on standard AI Studio keys).
+  2. **Tier 2 (Standard Google AI Studio Fallback)**: `gemini-3.8-flash-lite-tts` / `generate_content(AUDIO)` (works on standard AI Studio keys). (`gemini-2.5-flash-preview-tts` was retired by Google on 2026-12-18 — do NOT use it.)
   3. **Tier 3 (Zero-Key Free Neural Fallback)**: Microsoft Neural Edge TTS (`vi-VN-HoaiMyNeural` via `edge-tts`) — automatically activates if `GEMINI_API_KEY` is missing, quota-exhausted, or unsupported on client key (`--engine edge` forces zero-key mode directly!).
   4. **Manual Voice Drop (`watch_voices.py`)**: Creators can also drop external/cloned `voice1..N.mp3` files directly into `<Project>/VOICE`.
 - Align every spoken word via `build_voice_timeline.py` v3.0 (speech-band VAD pause locking + Vietnamese syllable weighting + spectral-flux onset snapping → `-17.0 dBFS` headroom-safe `voice_only.mp3`).

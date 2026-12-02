@@ -33,19 +33,10 @@ __pycache__/
 **/.raw_cache/
 DuyGem_Discord_Bot/
 Review_*/
-V3_Showcase_Demo/
-V4_Peak_Demo/
 V5_Peak_Demo/
-Why_BigTech_Switch_To_Rust/
 Riemann_AI_Singularity/
 
-# Exclude old pre-v6 project public/ binary caches while keeping riemann reference assets
-.skill/remotion_studio/public/last30days/
+# Project public/ binary caches (kept projects only: opennow template assets + v5demo)
 .skill/remotion_studio/public/opennow/
-.skill/remotion_studio/public/reavideo/
-.skill/remotion_studio/public/smailwolf/
-.skill/remotion_studio/public/v3demo/
-.skill/remotion_studio/public/v4demo/
 .skill/remotion_studio/public/v5demo/
-.skill/remotion_studio/public/whyrust/
 .skill/remotion_studio/public/xtool/

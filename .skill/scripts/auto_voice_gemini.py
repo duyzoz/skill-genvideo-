@@ -4,7 +4,12 @@ Works inside ANY AI Agent environment (Claude Code, Codex, Cursor, Gemini CLI, A
 
 3-Tier Autonomous Vietnamese Female Voice Cascade (`--engine auto|gemini|edge`):
   Tier 1 (Primary): Gemini Interactions TTS (`gemini-3.8-flash-tts` / `vi-vn-tutor-8` or GEMINI_TTS_VOICE) via `GEMINI_API_KEY`.
-  Tier 2 (Standard AI Studio Fallback): `gemini-2.5-flash-preview-tts` / `generate_content(AUDIO)` via `GEMINI_API_KEY`.
+  Tier 2 (Standard AI Studio Fallback): `gemini-3.8-flash-lite-tts` / `generate_content(AUDIO)` via `GEMINI_API_KEY`.
+  (NOTE: `gemini-2.5-flash-preview-tts` was retired by Google on 2026-12-18 and
+  must NOT be used; `gemini-3.8-flash-tts` / `gemini-3.8-flash-lite-tts` are its
+  GA replacements. `vi-vn-tutor-8` is the configured Interactions voice ID and
+  could NOT be verified against a public voice list — verify it with
+  `--list-vi-female` on a real API key if Tier 1 ever 404s.)
   Tier 3 (Zero-Key Free Neural Fallback): Microsoft Neural Edge TTS (`vi-VN-HoaiMyNeural` via `edge-tts`) —
           requires ZERO API key, ZERO MCP, and ZERO paid quota!
 
@@ -237,9 +242,10 @@ def main():
                 if succeeded:
                     break
 
-            # Tier 2: Standard Google AI Studio generate_content Audio fallback (gemini-2.5-flash-preview-tts)
+            # Tier 2: Standard Google AI Studio generate_content Audio fallback
+            # (gemini-2.5-flash-preview-tts retired 2026-12-18 — do NOT re-add it)
             if not succeeded:
-                for fb_model, fb_voice in [("gemini-3.8-flash-tts", "Aoede"), ("gemini-2.5-flash-preview-tts", "Aoede")]:
+                for fb_model, fb_voice in [("gemini-3.8-flash-tts", "Aoede"), ("gemini-3.8-flash-lite-tts", "Aoede")]:
                     try:
                         print(f"[AUTO_VOICE] [{sid}/{total}] Tier 2 Gemini generate_content ({fb_model}, {fb_voice})...", flush=True)
                         synthesize_gemini_generate_content(client, expressive_text, fb_voice, fb_model, out_mp3, ffmpeg_bin)

@@ -159,7 +159,7 @@ def main():
             "-c:v",
             "copy",
             "-af",
-            "loudnorm=I=-14:TP=-1.5:LRA=9:linear=true",
+            "loudnorm=I=-14:TP=-1.5:LRA=11:linear=true",
             "-c:a",
             "aac",
             "-b:a",

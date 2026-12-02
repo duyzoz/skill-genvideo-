@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 Studio Tactile Foley SFX Synthesizer for Zero-Slop Dual-Style Remotion (@Duyvibecoding).
-Generates 28 crisp, physical-modeled stereo 48kHz WAV micro-SFX into `.skill/remotion_studio/public/sfx/`
+Generates 52 crisp, physical-modeled stereo 48kHz WAV micro-SFX into `.skill/remotion_studio/public/sfx/`
 so Remotion can mount every SFX frame-accurately via <Sequence from={frame}><Audio ... /></Sequence>.
 """
 import os
@@ -454,7 +454,7 @@ def make_dock_hop():
 
 
 def make_pen_tap():
-    """Crisp editorial wooden-pointer tap when Professor DuyGem points at an insight."""
+    """Crisp editorial wooden-pointer tap on a desk."""
     dur = 0.095
     t = np.linspace(0, dur, int(SR * dur), endpoint=False)
     wood = np.sin(2 * np.pi * 510.0 * t) * np.exp(-t * 68.0) * 0.62
@@ -984,13 +984,12 @@ def main():
     }
     for name, (L, R) in bank.items():
         _save_stereo(name, L, R)
-    # Synthesize procedural stereo BGM beds including our 1-of-1 v6.0 Forensic Clockwork BGM!
-    for bgm_name, mood in [("bgm_cinematic_pulse", "cinematic"), ("bgm_tech_lofi", "lofi")]:
-        L, R = make_bgm_loop(mood=mood, dur=42.0)
-        _save_stereo(bgm_name, L, R, peak=0.55)
+    # v6.0 standard: exactly ONE BGM — bgm_forensic_clockwork.wav.
+    # (make_bgm_loop() stays defined for manual one-off beds, but main() no
+    # longer generates bgm_cinematic_pulse / bgm_tech_lofi.)
     L_fc, R_fc = make_bgm_forensic_clockwork(dur=40.0)
     _save_stereo("bgm_forensic_clockwork", L_fc, R_fc, peak=0.58)
-    print(f"OK: Generated {len(bank)} studio stereo 48kHz Foley SFX + 3 BGM WAVs (incl. bgm_forensic_clockwork) in {OUT_DIR}")
+    print(f"OK: Generated {len(bank)} studio stereo 48kHz Foley SFX + 1 BGM WAV (bgm_forensic_clockwork) in {OUT_DIR}")
 
 
 if __name__ == "__main__":

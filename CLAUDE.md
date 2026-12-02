@@ -1,15 +1,13 @@
 # Claude Code Instructions — `@Duyvibecoding` v6.0 Forensic Tech Zine Engine
 
-Whenever the user submits ANY blog URL, GitHub repo URL, tool name, shocking tech news, or author name in this workspace, immediately read and execute:
-1. [`.skill/SkillDesignerVideo.md`](.skill/SkillDesignerVideo.md)
-2. All 4 references in [`.skill/references/`](.skill/references/) (`01_liquid_glass_desktop_suck.md`, `02_shot_recipes_catalog.md`, `03_duygem_icons_dom_evidence.md`, `04_audio_vad_sfx_mastering.md`)
-3. Supporting skills: `.agents/skills/scrapling-official/SKILL.md` and `.agents/skills/rea-video/SKILL.md`
+Canonical spec: **`.skill/SkillDesignerVideo.md`** (+ `.skill/references/`). Read it before doing video work in this repo. This file is only a pointer plus the short lock list below — if anything here disagrees with the canonical spec, the canonical spec wins.
 
-## Mandatory Cross-Agent & v6.0 Visual Locks (NEVER Violate)
-- **NO Antigravity MCP Required**: Do NOT look for MCP voice servers. Run `python .skill/scripts/auto_voice_gemini.py --script-json <Project>/ASSET/script.json --out-dir <Project>/VOICE` directly (`GEMINI_API_KEY` -> automatic Zero-Key `edge-tts` `vi-VN-HoaiMyNeural` fallback).
-- **ZERO MASCOTS (`CẤM TUYỆT DUYGEM!`)**: NEVER import `DuyGemProfessor`, `GemMascot`, Claude crab, robots, or cartoon people. Use `LiveInkGroundLine` (`Y = 1468px`) reacting to spoken VAD words.
-- **PURE-TEXT TOP-RIGHT CREDIT (`CẤM LOGO GEMINI!`)**: Render ONLY boiling hand-drawn text `Duyvibecoding` / `@duyvibecoding` (`CornerBrandMark` in `TactileStage.tsx`).
-- **EXACT PRODUCT-LEVEL BRAND SVGs**: Visually inspect downloaded SVGs! **Claude AI = `logos:claude-icon` (`#D97757` terracotta starburst)** — NEVER `logos:anthropic-icon` (`A\`).
-- **6 BREAKTHROUGHS ON ONE WARM PARCHMENT (`#F3EBD3 → #E6DAC0`)**: (1) 10fps Double-Ink Boil + Cross-Hatch Shadow + Grain, (2) Torn-Paper Real-Photo Collage + Washi Tape & Paperclips, (3) Paper-Tear X-Ray Code Window, (4) Live Forensic Red-Pen Circling over `0.0px` CDP DOM evidence, (5) Detective Red-String Pinboard + Page-Peel Fold Transitions, (6) Live Ink Ground Waveform.
-- **ABSOLUTE ZERO SYSTEM/UNICODE EMOJIS**: Use ONLY `SketchProps.tsx`, `lucide-react`, and official Iconify SVGs.
-- **1-OF-1 SOUND + 9:16 EXPORT**: `52` Analog Foley SFX + `bgm_forensic_clockwork.wav` (`volume={0.14}`) → `finalize_render.py` (`1080×1920 @ 30fps`, `-14 LUFS`) into `<Project>/RENDER/PRE_DONE.mp4`.
+## Mandatory v6.0 locks (NEVER violate)
+
+- **ZERO MASCOTS**: never import or render `DuyGemProfessor`, `GemMascot`, `GeminiStarGlyph`, `SuckWindow`, or any cartoon mascot — those files were deleted from the repo. New scenes build with `TactileStage.tsx` + `SketchProps.tsx` only.
+- **PURE-TEXT TOP-RIGHT CREDIT**: only hand-drawn text `Duyvibecoding` / `@duyvibecoding` — no Gemini logo.
+- **EXACT PRODUCT-LEVEL BRAND SVGs**: visually inspect downloaded SVGs (e.g. Claude AI = `logos:claude-icon` `#D97757` — never `logos:anthropic-icon`).
+- **ONE WARM PARCHMENT** (`#F3EBD3 → #E6DAC0`), 10fps double-ink boil, torn-paper collage, red-pen markup over 0.0px CDP DOM evidence. No macOS chrome / Suck / Dock / Pixel Shatter.
+- **ZERO SYSTEM/UNICODE EMOJIS** in rendered video UI — use only `SketchProps.tsx`, `lucide-react`, and verified official Iconify SVGs.
+- **SOUND + EXPORT**: 52 Analog Foley SFX + `bgm_forensic_clockwork.wav` (`volume={0.13}`) → `finalize_render.py` (`1080×1920 @ 30fps`, `-14 LUFS`, `LRA=11`) into `<Project>/RENDER/PRE_DONE.mp4`.
+- **VOICE TIERS**: Tier 1 `gemini-3.8-flash-tts` / `vi-vn-tutor-8`, Tier 2 `gemini-3.8-flash-lite-tts` / `Aoede`, Tier 3 free `edge-tts` `vi-VN-HoaiMyNeural`. (Do NOT use retired `gemini-2.5-flash-preview-tts`.)

@@ -2,7 +2,7 @@
 """
 One-Command Cross-Agent Bootstrap for @Duyvibecoding v6.0 Forensic Tech Zine Engine.
 Creates `.venv` cleanly (never pollutes global Python unless `--global` is passed),
-installs Python + Remotion deps, synthesizes 52 Analog Foley SFX + 3 BGM WAVs,
+installs Python + Remotion deps, synthesizes 52 Analog Foley SFX + 1 BGM WAV,
 and runs `doctor.py` to verify every tool end-to-end.
 """
 import argparse

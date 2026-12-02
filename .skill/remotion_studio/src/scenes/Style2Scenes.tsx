@@ -1,6 +1,6 @@
 import React from "react";
 import { Img, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
-import { GemMascot, SceneData, Style2MacDesktop, Style2Subtitle, TerminalTab } from "../components/Shared";
+import { SceneData, Style2MacDesktop, Style2Subtitle, TerminalTab } from "../components/Shared";
 import { CascadePopSfx, SfxCue, TypingSfx } from "../components/Sfx";
 import { MacCursor, StudioGlyph, StudioIconKind, StudioIconNode } from "../components/StudioIcons";
 
@@ -109,7 +109,7 @@ export const Scene04NativeGPU: React.FC<{ scene: SceneData }> = ({ scene }) => {
   ];
 
   return (
-    <Style2MacDesktop {...OPENNOW_DESKTOP} activeDockIndex={3} activeTab={2} cameraScale={camZoom} mascotMood="cool">
+    <Style2MacDesktop {...OPENNOW_DESKTOP} activeDockIndex={3} activeTab={2} cameraScale={camZoom}>
       {/* Frame-Synced Tactile Foley SFX */}
       <SfxCue name="whoosh_clean" from={0} volume={0.40} />
       <SfxCue name="card_pop_heavy" from={4} volume={0.46} />
@@ -446,7 +446,7 @@ export const Scene06ProtocolArch: React.FC<{ scene: SceneData }> = ({ scene }) =
   );
 };
 
-// SCENE 7 (Style 2): Live Interactive Icon Node Graph (NO EMPTY CIRCLES! Real Icons + Flowing Data Packets + Mascot)
+// SCENE 7 (Style 2): Live Interactive Icon Node Graph (NO EMPTY CIRCLES! Real Icons + Flowing Data Packets)
 export const Scene07NodeGraph: React.FC<{ scene: SceneData }> = ({ scene }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
@@ -465,7 +465,7 @@ export const Scene07NodeGraph: React.FC<{ scene: SceneData }> = ({ scene }) => {
   const camZoom = interpolate(frame, [60, 180], [1.0, 1.03], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
 
   return (
-    <Style2MacDesktop {...OPENNOW_DESKTOP} activeDockIndex={2} activeTab={1} cameraScale={camZoom} mascotMood="cool">
+    <Style2MacDesktop {...OPENNOW_DESKTOP} activeDockIndex={2} activeTab={1} cameraScale={camZoom}>
       {/* Musical Pentatonic Node Pops + Edge Pulse Zips + Final Shimmer */}
       <SfxCue name="whoosh_clean" from={0} volume={0.34} />
       <CascadePopSfx frames={nodes.map((n) => n.at)} volume={0.44} />
@@ -548,21 +548,6 @@ export const Scene07NodeGraph: React.FC<{ scene: SceneData }> = ({ scene }) => {
           );
         })}
 
-        {/* Mini DuyGem 2D Mascot inspecting the live graph in bottom-right corner */}
-        <div
-          style={{
-            position: "absolute",
-            right: 26,
-            bottom: 24,
-            width: 86,
-            height: 86,
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "center",
-          }}
-        >
-          <GemMascot scale={0.36} mood="cool" bobOffset={Math.sin(frame * 0.16) * 4} showShadow={false} />
-        </div>
       </div>
 
       <Style2Subtitle words={scene.words} />
@@ -697,7 +682,7 @@ export const Scene09SteamDeckHUD: React.FC<{ scene: SceneData }> = ({ scene }) =
   const ringPop = spring({ frame: frame - 118, fps, config: { damping: 14, stiffness: 190 } });
 
   return (
-    <Style2MacDesktop {...OPENNOW_DESKTOP} activeDockIndex={4} activeTab={3} mascotMood="cool">
+    <Style2MacDesktop {...OPENNOW_DESKTOP} activeDockIndex={4} activeTab={3}>
       <SfxCue name="tab_switch" from={0} volume={0.42} />
       <SfxCue name="card_slide" from={8} volume={0.38} />
       <SfxCue name="impact_pill" from={65} volume={0.48} />

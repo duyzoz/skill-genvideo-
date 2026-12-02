@@ -1,32 +1,37 @@
 import React from "react";
 import { interpolate, spring, useCurrentFrame, useVideoConfig } from "remotion";
-import { GemMascot, GemMascotMood } from "./GemMascot";
 import { MacDockTile, StudioIconKind } from "./StudioIcons";
 
 /**
- * ⚠️ v6.0 FORENSIC TECH ZINE NOTICE FOR ALL AI AGENTS:
- * Legacy exports (`DuyGemProfessor`, `GemMascot`, `GeminiStarGlyph`, `SuckWindow`, `EditorialDesktopStage`, `ShotRecipes`)
- * remain ONLY to keep older archived compositions typechecking cleanly.
- * NEVER import or render them in ANY new video!
- * New videos MUST ONLY import `{ EDITORIAL_FONTS, atWord, atPct, SceneData }` from `Shared`
- * and build strictly with `TactileStage.tsx` + `SketchProps.tsx`.
+ * v6.0 FORENSIC TECH ZINE — Shared helpers + legacy Style 1/2 stage shells.
+ * The banned mascot / desktop components (`DuyGemProfessor`, `GemMascot`,
+ * `GeminiStarGlyph`, `SuckWindow`, `EditorialDesktopStage`) were DELETED from
+ * this repo in the v6.0 cleanup and MUST NOT be reintroduced. New videos MUST
+ * build with `TactileStage.tsx` + `SketchProps.tsx` only.
+ * `EDITORIAL_COLORS` / `EDITORIAL_FONTS` are defined here (values unchanged
+ * from the deleted `EditorialDesktop.tsx`) because `ShotRecipes.tsx` and the
+ * kept v5demo scenes still use them.
  */
-export { GemMascot, GeminiStarGlyph } from "./GemMascot";
-export type { GemMascotMood, GemMascotProp } from "./GemMascot";
-export { DuyGemProfessor } from "./DuyGemProfessor";
-export type { ProfessorWaypoint } from "./DuyGemProfessor";
-export { SuckWindow, getDockTileTarget, SUCK_DEFAULTS, SUCK_FRAMES_30FPS } from "./SuckWindow";
-export {
-  EditorialDesktopStage,
-  EditorialSubtitleBar,
-  PersistentMacDock,
-  EditorialHeader,
-  EditorialGaugePanel,
-  EDITORIAL_COLORS,
-  EDITORIAL_FONTS,
-  EDITORIAL_WINDOW_RECT,
-} from "./EditorialDesktop";
-export type { EditorialDockItem, EditorialWordItem } from "./EditorialDesktop";
+export const EDITORIAL_COLORS = {
+  creamTop: "#F7F3EA",
+  creamBottom: "#EDE5D7",
+  forest: "#122B24",
+  terracotta: "#D9483B",
+  sageBg: "#E3ECE7",
+  sageBorder: "#BDD0C6",
+  honeyBg: "#F4D182",
+  honeyBorder: "#D9A84B",
+  ink: "#0F172A",
+  mutedInk: "#64748B",
+  warmMuted: "#78716C",
+  darkChrome: "#161B22",
+};
+
+export const EDITORIAL_FONTS = {
+  display: "'Playfair Display', Georgia, serif",
+  sans: "'Be Vietnam Pro', 'Segoe UI', -apple-system, sans-serif",
+  mono: "'JetBrains Mono', Consolas, monospace",
+};
 
 export {
   GitHubBlurCounterHero,
@@ -212,8 +217,8 @@ export const Style1Canvas: React.FC<{ children: React.ReactNode }> = ({ children
       height: 1920,
       position: "relative",
       overflow: "hidden",
-      background: "#F4F4F5",
-      backgroundImage: "radial-gradient(rgba(15,23,42,0.055) 1.3px, transparent 1.3px)",
+      background: "linear-gradient(180deg, #F3EBD3 0%, #E6DAC0 100%)",
+      backgroundImage: "radial-gradient(rgba(90,72,46,0.07) 1.3px, transparent 1.3px)",
       backgroundSize: "34px 34px",
       fontFamily: "'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif",
     }}
@@ -226,7 +231,7 @@ export const Style1Canvas: React.FC<{ children: React.ReactNode }> = ({ children
         width: 260,
         height: 260,
         borderRadius: "50%",
-        border: "22px solid rgba(66, 133, 244, 0.065)",
+        border: "22px solid rgba(120, 90, 40, 0.08)",
       }}
     />
     <div
@@ -237,7 +242,7 @@ export const Style1Canvas: React.FC<{ children: React.ReactNode }> = ({ children
         width: 280,
         height: 280,
         borderRadius: "50%",
-        border: "22px solid rgba(139, 92, 246, 0.065)",
+        border: "22px solid rgba(217, 72, 59, 0.08)",
       }}
     />
     <WatermarkPill top={76} />
@@ -311,7 +316,7 @@ const DEFAULT_TABS: TerminalTab[] = [
   { name: "demo", badge: "REAL", color: "#FACC15" },
 ];
 
-const DEFAULT_DOCK: StudioIconKind[] = ["gemini", "terminal", "github", "gpu", "shield"];
+const DEFAULT_DOCK: StudioIconKind[] = ["terminal", "github", "gpu", "shield"];
 
 export const Style2MacDesktop: React.FC<{
   activeDockIndex: number;
@@ -324,7 +329,6 @@ export const Style2MacDesktop: React.FC<{
   cameraScale?: number;
   cameraX?: number;
   cameraY?: number;
-  mascotMood?: GemMascotMood;
   children: React.ReactNode;
 }> = ({
   activeDockIndex,
@@ -337,12 +341,8 @@ export const Style2MacDesktop: React.FC<{
   cameraScale = 1,
   cameraX = 0,
   cameraY = 0,
-  mascotMood = "normal",
   children,
 }) => {
-  const frame = useCurrentFrame();
-  const bounce = Math.abs(Math.sin(frame * 0.16)) * 10;
-  const mascotLeft = 22 + activeDockIndex * 90;
 
   return (
     <div
@@ -520,7 +520,7 @@ export const Style2MacDesktop: React.FC<{
         </div>
       </div>
 
-      {/* Glossy macOS Dock with Signature Mini DuyGem Mascot Bouncing Above Active Tile */}
+      {/* Desktop Dock (product icon tiles only — v6.0: NO mascot above the dock) */}
       <div
         style={{
           position: "absolute",
@@ -539,22 +539,6 @@ export const Style2MacDesktop: React.FC<{
           zIndex: 85,
         }}
       >
-        <div
-          style={{
-            position: "absolute",
-            top: -64 - bounce,
-            left: mascotLeft,
-            width: 72,
-            height: 70,
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "center",
-            zIndex: 92,
-            pointerEvents: "none",
-          }}
-        >
-          <GemMascot scale={0.30} mood={mascotMood} bobOffset={0} showShadow={false} />
-        </div>
         {dockIcons.map((kind, idx) => (
           <MacDockTile key={`${kind}-${idx}`} kind={kind} active={idx === activeDockIndex} />
         ))}
