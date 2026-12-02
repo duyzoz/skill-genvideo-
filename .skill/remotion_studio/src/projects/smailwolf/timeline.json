@@ -1,0 +1,1048 @@
+{
+  "project": "smailwolf",
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "totalFrames": 3695,
+  "durationSec": 123.17,
+  "scenes": [
+    {
+      "id": 1,
+      "startFrame": 0,
+      "durationInFrames": 288,
+      "voiceStartSec": 0.14,
+      "voiceDurSec": 9.093,
+      "words": [
+        {
+          "word": "Driver chuột",
+          "startFrame": 4,
+          "endFrame": 40
+        },
+        {
+          "word": "hãng cài",
+          "startFrame": 40,
+          "endFrame": 59
+        },
+        {
+          "word": "xong ngốn",
+          "startFrame": 59,
+          "endFrame": 85
+        },
+        {
+          "word": "gần 480",
+          "startFrame": 85,
+          "endFrame": 102
+        },
+        {
+          "word": "MB bộ",
+          "startFrame": 102,
+          "endFrame": 114
+        },
+        {
+          "word": "nhớ,",
+          "startFrame": 114,
+          "endFrame": 132
+        },
+        {
+          "word": "chạy ngầm",
+          "startFrame": 132,
+          "endFrame": 159
+        },
+        {
+          "word": "hơn 220",
+          "startFrame": 159,
+          "endFrame": 175
+        },
+        {
+          "word": "MB RAM,",
+          "startFrame": 175,
+          "endFrame": 189
+        },
+        {
+          "word": "lại còn",
+          "startFrame": 189,
+          "endFrame": 209
+        },
+        {
+          "word": "báo pin",
+          "startFrame": 209,
+          "endFrame": 228
+        },
+        {
+          "word": "ảo đứng",
+          "startFrame": 228,
+          "endFrame": 248
+        },
+        {
+          "word": "im 100",
+          "startFrame": 248,
+          "endFrame": 259
+        },
+        {
+          "word": "phần trăm?",
+          "startFrame": 259,
+          "endFrame": 282
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "startFrame": 288,
+      "durationInFrames": 280,
+      "voiceStartSec": 9.74,
+      "voiceDurSec": 8.806,
+      "words": [
+        {
+          "word": "Đập đi",
+          "startFrame": 4,
+          "endFrame": 16
+        },
+        {
+          "word": "viết lại",
+          "startFrame": 16,
+          "endFrame": 32
+        },
+        {
+          "word": "luôn!",
+          "startFrame": 32,
+          "endFrame": 39
+        },
+        {
+          "word": "SMAILWOLF",
+          "startFrame": 39,
+          "endFrame": 68
+        },
+        {
+          "word": "M3 Pro",
+          "startFrame": 68,
+          "endFrame": 84
+        },
+        {
+          "word": "Driver phiên",
+          "startFrame": 84,
+          "endFrame": 112
+        },
+        {
+          "word": "bản v3.0.13",
+          "startFrame": 112,
+          "endFrame": 140
+        },
+        {
+          "word": "lõi Rust,",
+          "startFrame": 140,
+          "endFrame": 159
+        },
+        {
+          "word": "mã nguồn",
+          "startFrame": 159,
+          "endFrame": 183
+        },
+        {
+          "word": "mở MIT,",
+          "startFrame": 183,
+          "endFrame": 194
+        },
+        {
+          "word": "tự giải",
+          "startFrame": 194,
+          "endFrame": 209
+        },
+        {
+          "word": "mã trực",
+          "startFrame": 209,
+          "endFrame": 231
+        },
+        {
+          "word": "tiếp từ",
+          "startFrame": 231,
+          "endFrame": 253
+        },
+        {
+          "word": "cổng USB!",
+          "startFrame": 253,
+          "endFrame": 274
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "startFrame": 568,
+      "durationInFrames": 282,
+      "voiceStartSec": 19.073,
+      "voiceDurSec": 8.884,
+      "words": [
+        {
+          "word": "Đặt lên",
+          "startFrame": 4,
+          "endFrame": 22
+        },
+        {
+          "word": "bàn cân",
+          "startFrame": 22,
+          "endFrame": 39
+        },
+        {
+          "word": "với phần",
+          "startFrame": 39,
+          "endFrame": 59
+        },
+        {
+          "word": "mềm hãng",
+          "startFrame": 59,
+          "endFrame": 81
+        },
+        {
+          "word": "nặng nề,",
+          "startFrame": 81,
+          "endFrame": 97
+        },
+        {
+          "word": "bản Tauri",
+          "startFrame": 97,
+          "endFrame": 118
+        },
+        {
+          "word": "2 kết",
+          "startFrame": 118,
+          "endFrame": 135
+        },
+        {
+          "word": "hợp Rust",
+          "startFrame": 135,
+          "endFrame": 157
+        },
+        {
+          "word": "chỉ vỏn",
+          "startFrame": 157,
+          "endFrame": 171
+        },
+        {
+          "word": "vẹn 18",
+          "startFrame": 171,
+          "endFrame": 186
+        },
+        {
+          "word": "MB và",
+          "startFrame": 186,
+          "endFrame": 197
+        },
+        {
+          "word": "chạy nền",
+          "startFrame": 197,
+          "endFrame": 214
+        },
+        {
+          "word": "đúng 14",
+          "startFrame": 214,
+          "endFrame": 229
+        },
+        {
+          "word": "MB RAM,",
+          "startFrame": 229,
+          "endFrame": 249
+        },
+        {
+          "word": "nhẹ gấp",
+          "startFrame": 249,
+          "endFrame": 264
+        },
+        {
+          "word": "20 lần!",
+          "startFrame": 264,
+          "endFrame": 276
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "startFrame": 850,
+      "durationInFrames": 305,
+      "voiceStartSec": 28.473,
+      "voiceDurSec": 9.637,
+      "words": [
+        {
+          "word": "Không cài",
+          "startFrame": 4,
+          "endFrame": 30
+        },
+        {
+          "word": "driver nhân",
+          "startFrame": 30,
+          "endFrame": 54
+        },
+        {
+          "word": "Kernel nguy",
+          "startFrame": 54,
+          "endFrame": 80
+        },
+        {
+          "word": "hiểm,",
+          "startFrame": 80,
+          "endFrame": 93
+        },
+        {
+          "word": "toàn bộ",
+          "startFrame": 93,
+          "endFrame": 106
+        },
+        {
+          "word": "lệnh DPI",
+          "startFrame": 106,
+          "endFrame": 128
+        },
+        {
+          "word": "và nút",
+          "startFrame": 128,
+          "endFrame": 145
+        },
+        {
+          "word": "bấm đi",
+          "startFrame": 145,
+          "endFrame": 161
+        },
+        {
+          "word": "thẳng qua",
+          "startFrame": 161,
+          "endFrame": 186
+        },
+        {
+          "word": "giao thức",
+          "startFrame": 186,
+          "endFrame": 211
+        },
+        {
+          "word": "WebHID 64",
+          "startFrame": 211,
+          "endFrame": 236
+        },
+        {
+          "word": "byte chuẩn",
+          "startFrame": 236,
+          "endFrame": 264
+        },
+        {
+          "word": "kiểm tra",
+          "startFrame": 264,
+          "endFrame": 285
+        },
+        {
+          "word": "Mod-256!",
+          "startFrame": 285,
+          "endFrame": 299
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "startFrame": 1155,
+      "durationInFrames": 334,
+      "voiceStartSec": 38.64,
+      "voiceDurSec": 10.607,
+      "words": [
+        {
+          "word": "Nhìn giao",
+          "startFrame": 4,
+          "endFrame": 28
+        },
+        {
+          "word": "diện app",
+          "startFrame": 28,
+          "endFrame": 55
+        },
+        {
+          "word": "Rust thực",
+          "startFrame": 55,
+          "endFrame": 89
+        },
+        {
+          "word": "tế siêu",
+          "startFrame": 89,
+          "endFrame": 103
+        },
+        {
+          "word": "sạch:",
+          "startFrame": 103,
+          "endFrame": 113
+        },
+        {
+          "word": "chỉnh ngay",
+          "startFrame": 113,
+          "endFrame": 137
+        },
+        {
+          "word": "4.200 DPI,",
+          "startFrame": 137,
+          "endFrame": 162
+        },
+        {
+          "word": "chọn 1.000",
+          "startFrame": 162,
+          "endFrame": 191
+        },
+        {
+          "word": "Hz,",
+          "startFrame": 191,
+          "endFrame": 199
+        },
+        {
+          "word": "đọc chuẩn",
+          "startFrame": 199,
+          "endFrame": 219
+        },
+        {
+          "word": "firmware",
+          "startFrame": 219,
+          "endFrame": 243
+        },
+        {
+          "word": "2.1.3 và",
+          "startFrame": 243,
+          "endFrame": 256
+        },
+        {
+          "word": "gán trực",
+          "startFrame": 256,
+          "endFrame": 281
+        },
+        {
+          "word": "tiếp 6",
+          "startFrame": 281,
+          "endFrame": 299
+        },
+        {
+          "word": "nút trên",
+          "startFrame": 299,
+          "endFrame": 316
+        },
+        {
+          "word": "chuột!",
+          "startFrame": 316,
+          "endFrame": 328
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "startFrame": 1489,
+      "durationInFrames": 315,
+      "voiceStartSec": 49.773,
+      "voiceDurSec": 9.982,
+      "words": [
+        {
+          "word": "Thay vì",
+          "startFrame": 4,
+          "endFrame": 19
+        },
+        {
+          "word": "báo pin",
+          "startFrame": 19,
+          "endFrame": 34
+        },
+        {
+          "word": "ảo 100",
+          "startFrame": 34,
+          "endFrame": 47
+        },
+        {
+          "word": "phần trăm,",
+          "startFrame": 47,
+          "endFrame": 65
+        },
+        {
+          "word": "mô hình",
+          "startFrame": 65,
+          "endFrame": 85
+        },
+        {
+          "word": "vật lý",
+          "startFrame": 85,
+          "endFrame": 101
+        },
+        {
+          "word": "500",
+          "startFrame": 101,
+          "endFrame": 107
+        },
+        {
+          "word": "miliampe",
+          "startFrame": 107,
+          "endFrame": 126
+        },
+        {
+          "word": "giờ tự",
+          "startFrame": 126,
+          "endFrame": 139
+        },
+        {
+          "word": "tính mức",
+          "startFrame": 139,
+          "endFrame": 164
+        },
+        {
+          "word": "tiêu thụ",
+          "startFrame": 164,
+          "endFrame": 185
+        },
+        {
+          "word": "theo từng",
+          "startFrame": 185,
+          "endFrame": 208
+        },
+        {
+          "word": "tần số",
+          "startFrame": 208,
+          "endFrame": 222
+        },
+        {
+          "word": "quét và",
+          "startFrame": 222,
+          "endFrame": 244
+        },
+        {
+          "word": "cảnh báo",
+          "startFrame": 244,
+          "endFrame": 260
+        },
+        {
+          "word": "ngay khi",
+          "startFrame": 260,
+          "endFrame": 276
+        },
+        {
+          "word": "dưới 20",
+          "startFrame": 276,
+          "endFrame": 290
+        },
+        {
+          "word": "phần trăm!",
+          "startFrame": 290,
+          "endFrame": 309
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "startFrame": 1804,
+      "durationInFrames": 284,
+      "voiceStartSec": 60.273,
+      "voiceDurSec": 8.938,
+      "words": [
+        {
+          "word": "Chưa hết",
+          "startFrame": 4,
+          "endFrame": 20
+        },
+        {
+          "word": "đâu,",
+          "startFrame": 20,
+          "endFrame": 26
+        },
+        {
+          "word": "trang giới",
+          "startFrame": 26,
+          "endFrame": 53
+        },
+        {
+          "word": "thiệu Liquid",
+          "startFrame": 53,
+          "endFrame": 83
+        },
+        {
+          "word": "Glass 3D",
+          "startFrame": 83,
+          "endFrame": 101
+        },
+        {
+          "word": "tương tác",
+          "startFrame": 101,
+          "endFrame": 123
+        },
+        {
+          "word": "trực tiếp",
+          "startFrame": 123,
+          "endFrame": 146
+        },
+        {
+          "word": "trên web",
+          "startFrame": 146,
+          "endFrame": 167
+        },
+        {
+          "word": "mượt như",
+          "startFrame": 167,
+          "endFrame": 185
+        },
+        {
+          "word": "Apple,",
+          "startFrame": 185,
+          "endFrame": 201
+        },
+        {
+          "word": "xoay chuột",
+          "startFrame": 201,
+          "endFrame": 226
+        },
+        {
+          "word": "360 độ",
+          "startFrame": 226,
+          "endFrame": 239
+        },
+        {
+          "word": "xem từng",
+          "startFrame": 239,
+          "endFrame": 255
+        },
+        {
+          "word": "góc cạnh!",
+          "startFrame": 255,
+          "endFrame": 278
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "startFrame": 2088,
+      "durationInFrames": 449,
+      "voiceStartSec": 69.74,
+      "voiceDurSec": 14.448,
+      "words": [
+        {
+          "word": "Bật chế",
+          "startFrame": 4,
+          "endFrame": 29
+        },
+        {
+          "word": "độ X-Ray",
+          "startFrame": 29,
+          "endFrame": 51
+        },
+        {
+          "word": "soi xuyên",
+          "startFrame": 51,
+          "endFrame": 78
+        },
+        {
+          "word": "121 khung",
+          "startFrame": 78,
+          "endFrame": 107
+        },
+        {
+          "word": "hình 3D:",
+          "startFrame": 107,
+          "endFrame": 142
+        },
+        {
+          "word": "hiện rõ",
+          "startFrame": 142,
+          "endFrame": 169
+        },
+        {
+          "word": "cảm biến",
+          "startFrame": 169,
+          "endFrame": 198
+        },
+        {
+          "word": "PixArt PAW3311",
+          "startFrame": 198,
+          "endFrame": 248
+        },
+        {
+          "word": "tới 12.000",
+          "startFrame": 248,
+          "endFrame": 289
+        },
+        {
+          "word": "DPI,",
+          "startFrame": 289,
+          "endFrame": 301
+        },
+        {
+          "word": "chip FR2012A",
+          "startFrame": 301,
+          "endFrame": 341
+        },
+        {
+          "word": "48 MHz",
+          "startFrame": 341,
+          "endFrame": 357
+        },
+        {
+          "word": "và nút",
+          "startFrame": 357,
+          "endFrame": 383
+        },
+        {
+          "word": "bấm Huano",
+          "startFrame": 383,
+          "endFrame": 406
+        },
+        {
+          "word": "80 triệu",
+          "startFrame": 406,
+          "endFrame": 433
+        },
+        {
+          "word": "lần!",
+          "startFrame": 433,
+          "endFrame": 443
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "startFrame": 2537,
+      "durationInFrames": 319,
+      "voiceStartSec": 84.707,
+      "voiceDurSec": 10.104,
+      "words": [
+        {
+          "word": "Kho 67",
+          "startFrame": 4,
+          "endFrame": 20
+        },
+        {
+          "word": "bộ skin",
+          "startFrame": 20,
+          "endFrame": 35
+        },
+        {
+          "word": "cắt nền",
+          "startFrame": 35,
+          "endFrame": 52
+        },
+        {
+          "word": "chuẩn từng",
+          "startFrame": 52,
+          "endFrame": 77
+        },
+        {
+          "word": "pixel từ",
+          "startFrame": 77,
+          "endFrame": 94
+        },
+        {
+          "word": "Oni",
+          "startFrame": 94,
+          "endFrame": 100
+        },
+        {
+          "word": "Crimson,",
+          "startFrame": 100,
+          "endFrame": 117
+        },
+        {
+          "word": "Cyber Neon",
+          "startFrame": 117,
+          "endFrame": 142
+        },
+        {
+          "word": "đến",
+          "startFrame": 142,
+          "endFrame": 148
+        },
+        {
+          "word": "Hologram,",
+          "startFrame": 148,
+          "endFrame": 167
+        },
+        {
+          "word": "lướt 3D",
+          "startFrame": 167,
+          "endFrame": 179
+        },
+        {
+          "word": "đổi giao",
+          "startFrame": 179,
+          "endFrame": 199
+        },
+        {
+          "word": "diện chuột",
+          "startFrame": 199,
+          "endFrame": 225
+        },
+        {
+          "word": "trong một",
+          "startFrame": 225,
+          "endFrame": 245
+        },
+        {
+          "word": "nốt nhạc",
+          "startFrame": 245,
+          "endFrame": 265
+        },
+        {
+          "word": "mà không",
+          "startFrame": 265,
+          "endFrame": 285
+        },
+        {
+          "word": "đụng",
+          "startFrame": 285,
+          "endFrame": 296
+        },
+        {
+          "word": "firmware!",
+          "startFrame": 296,
+          "endFrame": 313
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "startFrame": 2856,
+      "durationInFrames": 268,
+      "voiceStartSec": 95.34,
+      "voiceDurSec": 8.429,
+      "words": [
+        {
+          "word": "Tích hợp",
+          "startFrame": 4,
+          "endFrame": 22
+        },
+        {
+          "word": "luôn sàn",
+          "startFrame": 22,
+          "endFrame": 42
+        },
+        {
+          "word": "test tần",
+          "startFrame": 42,
+          "endFrame": 58
+        },
+        {
+          "word": "số 1.000",
+          "startFrame": 58,
+          "endFrame": 72
+        },
+        {
+          "word": "Hz trực",
+          "startFrame": 72,
+          "endFrame": 101
+        },
+        {
+          "word": "tiếp,",
+          "startFrame": 101,
+          "endFrame": 110
+        },
+        {
+          "word": "đo tốc",
+          "startFrame": 110,
+          "endFrame": 122
+        },
+        {
+          "word": "độ bấm",
+          "startFrame": 122,
+          "endFrame": 134
+        },
+        {
+          "word": "nút Huano",
+          "startFrame": 134,
+          "endFrame": 150
+        },
+        {
+          "word": "và ghi",
+          "startFrame": 150,
+          "endFrame": 158
+        },
+        {
+          "word": "chuỗi macro",
+          "startFrame": 158,
+          "endFrame": 185
+        },
+        {
+          "word": "chuẩn từng",
+          "startFrame": 185,
+          "endFrame": 207
+        },
+        {
+          "word": "mili giây",
+          "startFrame": 207,
+          "endFrame": 223
+        },
+        {
+          "word": "ngay trong",
+          "startFrame": 223,
+          "endFrame": 244
+        },
+        {
+          "word": "giao diện!",
+          "startFrame": 244,
+          "endFrame": 262
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "startFrame": 3124,
+      "durationInFrames": 324,
+      "voiceStartSec": 104.273,
+      "voiceDurSec": 10.286,
+      "words": [
+        {
+          "word": "Cả dự",
+          "startFrame": 4,
+          "endFrame": 16
+        },
+        {
+          "word": "án vượt",
+          "startFrame": 16,
+          "endFrame": 29
+        },
+        {
+          "word": "qua 154",
+          "startFrame": 29,
+          "endFrame": 44
+        },
+        {
+          "word": "bài test",
+          "startFrame": 44,
+          "endFrame": 62
+        },
+        {
+          "word": "tự động",
+          "startFrame": 62,
+          "endFrame": 81
+        },
+        {
+          "word": "cùng 800",
+          "startFrame": 81,
+          "endFrame": 105
+        },
+        {
+          "word": "kịch bản",
+          "startFrame": 105,
+          "endFrame": 123
+        },
+        {
+          "word": "fuzz giao",
+          "startFrame": 123,
+          "endFrame": 146
+        },
+        {
+          "word": "thức,",
+          "startFrame": 146,
+          "endFrame": 162
+        },
+        {
+          "word": "tự động",
+          "startFrame": 162,
+          "endFrame": 180
+        },
+        {
+          "word": "cập nhật",
+          "startFrame": 180,
+          "endFrame": 200
+        },
+        {
+          "word": "ngầm bằng",
+          "startFrame": 200,
+          "endFrame": 225
+        },
+        {
+          "word": "Rust và",
+          "startFrame": 225,
+          "endFrame": 242
+        },
+        {
+          "word": "có đủ",
+          "startFrame": 242,
+          "endFrame": 252
+        },
+        {
+          "word": "bộ cài",
+          "startFrame": 252,
+          "endFrame": 262
+        },
+        {
+          "word": "Windows,",
+          "startFrame": 262,
+          "endFrame": 283
+        },
+        {
+          "word": "macOS lẫn",
+          "startFrame": 283,
+          "endFrame": 304
+        },
+        {
+          "word": "Linux!",
+          "startFrame": 304,
+          "endFrame": 318
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "startFrame": 3448,
+      "durationInFrames": 247,
+      "voiceStartSec": 115.073,
+      "voiceDurSec": 7.705,
+      "words": [
+        {
+          "word": "Hoàn toàn",
+          "startFrame": 4,
+          "endFrame": 20
+        },
+        {
+          "word": "miễn phí",
+          "startFrame": 20,
+          "endFrame": 37
+        },
+        {
+          "word": "mã nguồn",
+          "startFrame": 37,
+          "endFrame": 49
+        },
+        {
+          "word": "mở MIT,",
+          "startFrame": 49,
+          "endFrame": 60
+        },
+        {
+          "word": "ghé link",
+          "startFrame": 60,
+          "endFrame": 75
+        },
+        {
+          "word": "GitHub và",
+          "startFrame": 75,
+          "endFrame": 98
+        },
+        {
+          "word": "trang 3D",
+          "startFrame": 98,
+          "endFrame": 114
+        },
+        {
+          "word": "để trải",
+          "startFrame": 114,
+          "endFrame": 132
+        },
+        {
+          "word": "nghiệm ngay,",
+          "startFrame": 132,
+          "endFrame": 156
+        },
+        {
+          "word": "đừng quên",
+          "startFrame": 156,
+          "endFrame": 181
+        },
+        {
+          "word": "theo dõi",
+          "startFrame": 181,
+          "endFrame": 200
+        },
+        {
+          "word": "@Duyvibecoding",
+          "startFrame": 200,
+          "endFrame": 233
+        },
+        {
+          "word": "nhé!",
+          "startFrame": 233,
+          "endFrame": 241
+        }
+      ]
+    }
+  ]
+}

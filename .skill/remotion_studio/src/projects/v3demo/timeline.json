@@ -1,0 +1,668 @@
+{
+  "project": "v3demo",
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "totalFrames": 1047,
+  "durationSec": 34.9,
+  "alignmentEngine": "vad-clause-syllable-v3",
+  "scenes": [
+    {
+      "id": 1,
+      "startFrame": 0,
+      "durationInFrames": 334,
+      "voiceStartSec": 0.24,
+      "voiceDurSec": 10.357,
+      "words": [
+        {
+          "word": "Rust,",
+          "startFrame": 7,
+          "endFrame": 17,
+          "phraseId": 0
+        },
+        {
+          "word": "Rust,",
+          "startFrame": 17,
+          "endFrame": 38,
+          "phraseId": 0
+        },
+        {
+          "word": "Rust",
+          "startFrame": 43,
+          "endFrame": 47,
+          "phraseId": 0
+        },
+        {
+          "word": "rồi",
+          "startFrame": 47,
+          "endFrame": 51,
+          "phraseId": 0
+        },
+        {
+          "word": "lại",
+          "startFrame": 51,
+          "endFrame": 56,
+          "phraseId": 0
+        },
+        {
+          "word": "Rust!",
+          "startFrame": 56,
+          "endFrame": 61,
+          "phraseId": 0
+        },
+        {
+          "word": "Tại",
+          "startFrame": 79,
+          "endFrame": 94,
+          "phraseId": 1
+        },
+        {
+          "word": "sao",
+          "startFrame": 94,
+          "endFrame": 104,
+          "phraseId": 1
+        },
+        {
+          "word": "từ",
+          "startFrame": 104,
+          "endFrame": 122,
+          "phraseId": 1
+        },
+        {
+          "word": "Windows,",
+          "startFrame": 122,
+          "endFrame": 146,
+          "phraseId": 1
+        },
+        {
+          "word": "Linux,",
+          "startFrame": 152,
+          "endFrame": 168,
+          "phraseId": 2
+        },
+        {
+          "word": "Android",
+          "startFrame": 168,
+          "endFrame": 183,
+          "phraseId": 2
+        },
+        {
+          "word": "cho",
+          "startFrame": 183,
+          "endFrame": 190,
+          "phraseId": 2
+        },
+        {
+          "word": "tới",
+          "startFrame": 190,
+          "endFrame": 192,
+          "phraseId": 2
+        },
+        {
+          "word": "Discord",
+          "startFrame": 192,
+          "endFrame": 208,
+          "phraseId": 2
+        },
+        {
+          "word": "và",
+          "startFrame": 208,
+          "endFrame": 213,
+          "phraseId": 2
+        },
+        {
+          "word": "Cloudflare",
+          "startFrame": 213,
+          "endFrame": 225,
+          "phraseId": 3
+        },
+        {
+          "word": "đều",
+          "startFrame": 225,
+          "endFrame": 228,
+          "phraseId": 3
+        },
+        {
+          "word": "đang",
+          "startFrame": 228,
+          "endFrame": 236,
+          "phraseId": 3
+        },
+        {
+          "word": "đổ",
+          "startFrame": 236,
+          "endFrame": 242,
+          "phraseId": 3
+        },
+        {
+          "word": "xô",
+          "startFrame": 242,
+          "endFrame": 250,
+          "phraseId": 3
+        },
+        {
+          "word": "viết",
+          "startFrame": 250,
+          "endFrame": 258,
+          "phraseId": 3
+        },
+        {
+          "word": "lại",
+          "startFrame": 258,
+          "endFrame": 261,
+          "phraseId": 4
+        },
+        {
+          "word": "code",
+          "startFrame": 261,
+          "endFrame": 269,
+          "phraseId": 4
+        },
+        {
+          "word": "bằng",
+          "startFrame": 269,
+          "endFrame": 275,
+          "phraseId": 4
+        },
+        {
+          "word": "duy",
+          "startFrame": 275,
+          "endFrame": 278,
+          "phraseId": 4
+        },
+        {
+          "word": "nhất",
+          "startFrame": 278,
+          "endFrame": 282,
+          "phraseId": 4
+        },
+        {
+          "word": "một",
+          "startFrame": 282,
+          "endFrame": 287,
+          "phraseId": 4
+        },
+        {
+          "word": "ngôn",
+          "startFrame": 287,
+          "endFrame": 300,
+          "phraseId": 5
+        },
+        {
+          "word": "ngữ",
+          "startFrame": 300,
+          "endFrame": 304,
+          "phraseId": 5
+        },
+        {
+          "word": "là",
+          "startFrame": 304,
+          "endFrame": 308,
+          "phraseId": 5
+        },
+        {
+          "word": "Rust?",
+          "startFrame": 308,
+          "endFrame": 317,
+          "phraseId": 5
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "startFrame": 334,
+      "durationInFrames": 345,
+      "voiceStartSec": 11.373,
+      "voiceDurSec": 10.732,
+      "words": [
+        {
+          "word": "Lý",
+          "startFrame": 7,
+          "endFrame": 24,
+          "phraseId": 0
+        },
+        {
+          "word": "do",
+          "startFrame": 24,
+          "endFrame": 32,
+          "phraseId": 0
+        },
+        {
+          "word": "chí",
+          "startFrame": 32,
+          "endFrame": 41,
+          "phraseId": 0
+        },
+        {
+          "word": "mạng",
+          "startFrame": 41,
+          "endFrame": 47,
+          "phraseId": 0
+        },
+        {
+          "word": "đầu",
+          "startFrame": 47,
+          "endFrame": 54,
+          "phraseId": 0
+        },
+        {
+          "word": "tiên:",
+          "startFrame": 54,
+          "endFrame": 63,
+          "phraseId": 0
+        },
+        {
+          "word": "suốt",
+          "startFrame": 75,
+          "endFrame": 80,
+          "phraseId": 1
+        },
+        {
+          "word": "hàng",
+          "startFrame": 80,
+          "endFrame": 89,
+          "phraseId": 1
+        },
+        {
+          "word": "chục",
+          "startFrame": 89,
+          "endFrame": 97,
+          "phraseId": 1
+        },
+        {
+          "word": "năm,",
+          "startFrame": 97,
+          "endFrame": 103,
+          "phraseId": 1
+        },
+        {
+          "word": "báo",
+          "startFrame": 109,
+          "endFrame": 117,
+          "phraseId": 2
+        },
+        {
+          "word": "cáo",
+          "startFrame": 117,
+          "endFrame": 123,
+          "phraseId": 2
+        },
+        {
+          "word": "bảo",
+          "startFrame": 123,
+          "endFrame": 128,
+          "phraseId": 2
+        },
+        {
+          "word": "mật",
+          "startFrame": 128,
+          "endFrame": 137,
+          "phraseId": 2
+        },
+        {
+          "word": "của",
+          "startFrame": 137,
+          "endFrame": 145,
+          "phraseId": 2
+        },
+        {
+          "word": "Microsoft",
+          "startFrame": 145,
+          "endFrame": 167,
+          "phraseId": 2
+        },
+        {
+          "word": "xác",
+          "startFrame": 167,
+          "endFrame": 176,
+          "phraseId": 3
+        },
+        {
+          "word": "nhận",
+          "startFrame": 176,
+          "endFrame": 182,
+          "phraseId": 3
+        },
+        {
+          "word": "khoảng",
+          "startFrame": 182,
+          "endFrame": 190,
+          "phraseId": 3
+        },
+        {
+          "word": "70",
+          "startFrame": 190,
+          "endFrame": 207,
+          "phraseId": 3
+        },
+        {
+          "word": "phần",
+          "startFrame": 207,
+          "endFrame": 210,
+          "phraseId": 3
+        },
+        {
+          "word": "trăm",
+          "startFrame": 210,
+          "endFrame": 215,
+          "phraseId": 3
+        },
+        {
+          "word": "lỗ",
+          "startFrame": 215,
+          "endFrame": 222,
+          "phraseId": 4
+        },
+        {
+          "word": "hổng",
+          "startFrame": 222,
+          "endFrame": 228,
+          "phraseId": 4
+        },
+        {
+          "word": "nghiêm",
+          "startFrame": 228,
+          "endFrame": 239,
+          "phraseId": 4
+        },
+        {
+          "word": "trọng",
+          "startFrame": 239,
+          "endFrame": 244,
+          "phraseId": 4
+        },
+        {
+          "word": "đến",
+          "startFrame": 244,
+          "endFrame": 251,
+          "phraseId": 4
+        },
+        {
+          "word": "từ",
+          "startFrame": 251,
+          "endFrame": 257,
+          "phraseId": 4
+        },
+        {
+          "word": "lỗi",
+          "startFrame": 257,
+          "endFrame": 264,
+          "phraseId": 5
+        },
+        {
+          "word": "quản",
+          "startFrame": 264,
+          "endFrame": 270,
+          "phraseId": 5
+        },
+        {
+          "word": "lý",
+          "startFrame": 270,
+          "endFrame": 276,
+          "phraseId": 5
+        },
+        {
+          "word": "bộ",
+          "startFrame": 276,
+          "endFrame": 283,
+          "phraseId": 5
+        },
+        {
+          "word": "nhớ",
+          "startFrame": 283,
+          "endFrame": 288,
+          "phraseId": 5
+        },
+        {
+          "word": "của",
+          "startFrame": 288,
+          "endFrame": 294,
+          "phraseId": 5
+        },
+        {
+          "word": "C",
+          "startFrame": 294,
+          "endFrame": 303,
+          "phraseId": 6
+        },
+        {
+          "word": "và",
+          "startFrame": 303,
+          "endFrame": 308,
+          "phraseId": 6
+        },
+        {
+          "word": "C++!",
+          "startFrame": 308,
+          "endFrame": 329,
+          "phraseId": 6
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "startFrame": 679,
+      "durationInFrames": 368,
+      "voiceStartSec": 22.873,
+      "voiceDurSec": 11.514,
+      "words": [
+        {
+          "word": "Còn",
+          "startFrame": 7,
+          "endFrame": 14,
+          "phraseId": 0
+        },
+        {
+          "word": "Google",
+          "startFrame": 14,
+          "endFrame": 27,
+          "phraseId": 0
+        },
+        {
+          "word": "công",
+          "startFrame": 27,
+          "endFrame": 35,
+          "phraseId": 0
+        },
+        {
+          "word": "bố",
+          "startFrame": 35,
+          "endFrame": 39,
+          "phraseId": 0
+        },
+        {
+          "word": "biểu",
+          "startFrame": 39,
+          "endFrame": 45,
+          "phraseId": 0
+        },
+        {
+          "word": "đồ",
+          "startFrame": 45,
+          "endFrame": 51,
+          "phraseId": 0
+        },
+        {
+          "word": "gây",
+          "startFrame": 51,
+          "endFrame": 59,
+          "phraseId": 1
+        },
+        {
+          "word": "sốc",
+          "startFrame": 59,
+          "endFrame": 66,
+          "phraseId": 1
+        },
+        {
+          "word": "trên",
+          "startFrame": 66,
+          "endFrame": 77,
+          "phraseId": 1
+        },
+        {
+          "word": "Android:",
+          "startFrame": 77,
+          "endFrame": 90,
+          "phraseId": 1
+        },
+        {
+          "word": "lỗ",
+          "startFrame": 104,
+          "endFrame": 112,
+          "phraseId": 2
+        },
+        {
+          "word": "hổng",
+          "startFrame": 112,
+          "endFrame": 119,
+          "phraseId": 2
+        },
+        {
+          "word": "bộ",
+          "startFrame": 119,
+          "endFrame": 130,
+          "phraseId": 2
+        },
+        {
+          "word": "nhớ",
+          "startFrame": 130,
+          "endFrame": 137,
+          "phraseId": 2
+        },
+        {
+          "word": "lao",
+          "startFrame": 137,
+          "endFrame": 149,
+          "phraseId": 2
+        },
+        {
+          "word": "dốc",
+          "startFrame": 149,
+          "endFrame": 160,
+          "phraseId": 2
+        },
+        {
+          "word": "từ",
+          "startFrame": 160,
+          "endFrame": 171,
+          "phraseId": 3
+        },
+        {
+          "word": "76",
+          "startFrame": 171,
+          "endFrame": 197,
+          "phraseId": 3
+        },
+        {
+          "word": "phần",
+          "startFrame": 197,
+          "endFrame": 202,
+          "phraseId": 3
+        },
+        {
+          "word": "trăm",
+          "startFrame": 202,
+          "endFrame": 214,
+          "phraseId": 3
+        },
+        {
+          "word": "xuống",
+          "startFrame": 214,
+          "endFrame": 224,
+          "phraseId": 3
+        },
+        {
+          "word": "dưới",
+          "startFrame": 224,
+          "endFrame": 239,
+          "phraseId": 3
+        },
+        {
+          "word": "20",
+          "startFrame": 239,
+          "endFrame": 255,
+          "phraseId": 4
+        },
+        {
+          "word": "phần",
+          "startFrame": 255,
+          "endFrame": 264,
+          "phraseId": 4
+        },
+        {
+          "word": "trăm,",
+          "startFrame": 264,
+          "endFrame": 270,
+          "phraseId": 4
+        },
+        {
+          "word": "mật",
+          "startFrame": 282,
+          "endFrame": 290,
+          "phraseId": 5
+        },
+        {
+          "word": "độ",
+          "startFrame": 290,
+          "endFrame": 292,
+          "phraseId": 5
+        },
+        {
+          "word": "lỗi",
+          "startFrame": 292,
+          "endFrame": 294,
+          "phraseId": 5
+        },
+        {
+          "word": "trên",
+          "startFrame": 294,
+          "endFrame": 299,
+          "phraseId": 5
+        },
+        {
+          "word": "Rust",
+          "startFrame": 299,
+          "endFrame": 302,
+          "phraseId": 5
+        },
+        {
+          "word": "thấp",
+          "startFrame": 302,
+          "endFrame": 304,
+          "phraseId": 5
+        },
+        {
+          "word": "hơn",
+          "startFrame": 304,
+          "endFrame": 313,
+          "phraseId": 6
+        },
+        {
+          "word": "C++",
+          "startFrame": 313,
+          "endFrame": 326,
+          "phraseId": 6
+        },
+        {
+          "word": "tới",
+          "startFrame": 326,
+          "endFrame": 329,
+          "phraseId": 6
+        },
+        {
+          "word": "1.000",
+          "startFrame": 329,
+          "endFrame": 346,
+          "phraseId": 6
+        },
+        {
+          "word": "lần!",
+          "startFrame": 346,
+          "endFrame": 352,
+          "phraseId": 6
+        }
+      ]
+    }
+  ]
+}

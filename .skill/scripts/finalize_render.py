@@ -1,0 +1,173 @@
+#!/usr/bin/env python3
+"""
+One-Command Remotion 9:16 Render + Broadcast -14 LUFS Mastering + 9-Frame QA Sheet (@Duyvibecoding).
+
+Guarantees:
+  - Strictly vertical 9:16 (1080x1920 @ 30fps) saved to <Project>/RENDER/PRE_DONE.mp4
+  - Lossless-video (-c:v copy) EBU R128 broadcast audio mastering (-14 LUFS, True Peak <= -1.5 dBTP)
+    so overlapping voice + micro-SFX NEVER distort on mobile speakers
+  - Automatic 9-frame 3x3 QA contact sheet + JSON probe/audio verification report
+
+Usage:
+  python finalize_render.py --out "<ABS_PROJECT_DIR>/RENDER/PRE_DONE.mp4" [--composition MainVideo] [--qa-dir <dir>]
+"""
+import os
+import sys
+import json
+import shutil
+import argparse
+import subprocess
+import numpy as np
+from PIL import Image
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from inspect_raw_video import probe_video, get_ffmpeg_exe
+
+
+def find_edge():
+    for c in (
+        r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe",
+        r"C:\Program Files\Microsoft\Edge\Application\msedge.exe",
+        r"C:\Program Files\Google\Chrome\Application\chrome.exe",
+        "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
+        "/Applications/Microsoft Edge.app/Contents/MacOS/Microsoft Edge",
+        "/usr/bin/google-chrome",
+        "/usr/bin/chromium",
+        "/usr/bin/chromium-browser",
+    ):
+        if os.path.exists(c):
+            return c
+    return shutil.which("msedge") or shutil.which("chrome") or shutil.which("google-chrome") or shutil.which("chromium") or ""
+
+
+def ensure_runtime_paths(ff_exe: str, studio_dir: str):
+    """Prepend full static ffmpeg + Remotion compositor binary dir so any agent runs cleanly without manual PATH hacks."""
+    extra = []
+    if ff_exe and os.path.dirname(ff_exe):
+        extra.append(os.path.dirname(ff_exe))
+    remotion_root = os.path.join(studio_dir, "node_modules", "@remotion")
+    if os.path.isdir(remotion_root):
+        for name in os.listdir(remotion_root):
+            if name.startswith("compositor-"):
+                comp_dir = os.path.join(remotion_root, name)
+                if os.path.isdir(comp_dir):
+                    extra.append(comp_dir)
+    if extra:
+        os.environ["PATH"] = os.pathsep.join(extra) + os.pathsep + os.environ.get("PATH", "")
+
+
+def main():
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+
+    default_studio = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "remotion_studio"))
+    ap = argparse.ArgumentParser(description="Render 9:16 Remotion video + -14 LUFS audio master + 9-frame QA")
+    ap.add_argument("--out", required=True, help="Output path (MUST end with RENDER/PRE_DONE.mp4)")
+    ap.add_argument("--composition", default="MainVideo", help="Remotion composition ID")
+    ap.add_argument("--studio-dir", default=default_studio)
+    ap.add_argument("--concurrency", type=int, default=4)
+    ap.add_argument("--crf", type=int, default=18)
+    ap.add_argument("--qa-dir", default="", help="Directory for 9-frame QA contact sheet")
+    ap.add_argument("--skip-render", action="store_true", help="Only run -14 LUFS master + QA on existing file")
+    args = ap.parse_args()
+
+    out_mp4 = os.path.abspath(args.out)
+    os.makedirs(os.path.dirname(out_mp4), exist_ok=True)
+    ff = get_ffmpeg_exe()
+    ensure_runtime_paths(ff, os.path.abspath(args.studio_dir))
+
+    if not args.skip_render:
+        browser = find_edge()
+        npx = shutil.which("npx.cmd") or shutil.which("npx") or "npx"
+        cmd = [
+            npx,
+            "remotion",
+            "render",
+            "src/index.ts",
+            args.composition,
+            out_mp4,
+            f"--concurrency={args.concurrency}",
+            f"--crf={args.crf}",
+            "--log=info",
+        ]
+        if browser:
+            cmd.append(f"--browser-executable={browser}")
+        print("[FINALIZE_RENDER] Launching Remotion render:", " ".join(cmd), flush=True)
+        subprocess.run(cmd, cwd=args.studio_dir, check=True)
+
+    # Lossless-video broadcast EBU R128 -14 LUFS / -1.5 dBTP mastering pass (1-2s, zero video re-encode)
+    tmp_mp4 = out_mp4 + ".mastering.mp4"
+    print("[FINALIZE_RENDER] Mastering audio to TikTok broadcast -14 LUFS / -1.5 dBTP (lossless video copy)...", flush=True)
+    subprocess.run(
+        [
+            ff,
+            "-y",
+            "-i",
+            out_mp4,
+            "-c:v",
+            "copy",
+            "-af",
+            "loudnorm=I=-14:TP=-1.5:LRA=9:linear=true",
+            "-c:a",
+            "aac",
+            "-b:a",
+            "192k",
+            "-movflags",
+            "+faststart",
+            tmp_mp4,
+        ],
+        stdout=subprocess.DEVNULL,
+        stderr=subprocess.DEVNULL,
+        check=True,
+    )
+    shutil.move(tmp_mp4, out_mp4)
+
+    # Probe final video + audio stats
+    info = probe_video(ff, out_mp4)
+    info["size_mb"] = round(os.path.getsize(out_mp4) / (1024 * 1024), 2)
+    p = subprocess.run(
+        [ff, "-i", out_mp4, "-f", "f32le", "-ac", "1", "-ar", "24000", "-"],
+        stdout=subprocess.PIPE,
+        stderr=subprocess.DEVNULL,
+        check=True,
+    )
+    arr = np.frombuffer(p.stdout, dtype=np.float32)
+    info["audio_rms_db"] = round(float(20 * np.log10(np.sqrt(np.mean(arr ** 2)) + 1e-9)), 1)
+    info["audio_peak_db"] = round(float(20 * np.log10(np.max(np.abs(arr)) + 1e-9)), 2)
+    win = 480
+    n = len(arr) // win
+    env = np.sqrt(np.mean(arr[: n * win].reshape(n, win) ** 2, axis=1) + 1e-9)
+    info["sharp_sfx_transients"] = int(np.sum(np.diff(20 * np.log10(env)) > 10.0))
+
+    assert info["width"] == 1080 and info["height"] == 1920, f"VERTICAL 9:16 LOCK VIOLATED: {info}"
+    assert info["has_audio"], "MISSING AUDIO TRACK!"
+
+    # Build 9-frame 3x3 QA contact sheet
+    qa_dir = args.qa_dir or os.path.join(os.path.dirname(out_mp4), ".qa_frames")
+    os.makedirs(qa_dir, exist_ok=True)
+    dur = float(info["duration_sec"])
+    times = [round(dur * f, 2) for f in (0.04, 0.13, 0.22, 0.33, 0.42, 0.52, 0.64, 0.78, 0.94)]
+    imgs = []
+    for i, t in enumerate(times, 1):
+        fp = os.path.join(qa_dir, f"qa_{i}.png")
+        subprocess.run(
+            [ff, "-y", "-ss", str(t), "-i", out_mp4, "-frames:v", "1", "-q:v", "2", fp],
+            stdout=subprocess.DEVNULL,
+            stderr=subprocess.DEVNULL,
+            check=True,
+        )
+        imgs.append(Image.open(fp).resize((360, 640), Image.LANCZOS))
+
+    sheet = Image.new("RGB", (360 * 3, 640 * 3), (18, 18, 20))
+    for idx, im in enumerate(imgs):
+        r, c = divmod(idx, 3)
+        sheet.paste(im, (c * 360, r * 640))
+    sheet_fp = os.path.join(qa_dir, "qa_sheet_9frames.png")
+    sheet.save(sheet_fp)
+    info["qa_sheet"] = sheet_fp
+
+    print("[FINALIZE_RENDER] VERIFIED_OK:", json.dumps(info, indent=2, ensure_ascii=False), flush=True)
+
+
+if __name__ == "__main__":
+    main()

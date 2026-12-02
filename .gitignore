@@ -1,0 +1,49 @@
+# Secrets & Tokens (NEVER COMMIT!)
+.env
+.skill/.env
+*token*.txt
+*.key
+
+# Node & Python caches
+node_modules/
+.skill/remotion_studio/node_modules/
+__pycache__/
+*.pyc
+.pytest_cache/
+*.log
+.remotion/
+.cache/
+
+# Cloned third-party tool repos (re-installable via pip / setup.py)
+.skill/tools/
+.skill/remotion_studio/public/sfx/*.wav
+
+# Heavy generated media & personal workspace renders
+**/*.mp4
+**/*.mov
+**/*.mkv
+**/*.webm
+**/*.mp3
+**/*.wav
+!**/.skill/resources/*
+**/RENDER/
+**/VOICE/
+**/.raw_cache/
+DuyGem_Discord_Bot/
+Review_*/
+V3_Showcase_Demo/
+V4_Peak_Demo/
+V5_Peak_Demo/
+Why_BigTech_Switch_To_Rust/
+Riemann_AI_Singularity/
+
+# Exclude old pre-v6 project public/ binary caches while keeping riemann reference assets
+.skill/remotion_studio/public/last30days/
+.skill/remotion_studio/public/opennow/
+.skill/remotion_studio/public/reavideo/
+.skill/remotion_studio/public/smailwolf/
+.skill/remotion_studio/public/v3demo/
+.skill/remotion_studio/public/v4demo/
+.skill/remotion_studio/public/v5demo/
+.skill/remotion_studio/public/whyrust/
+.skill/remotion_studio/public/xtool/
