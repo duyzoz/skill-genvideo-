@@ -39,6 +39,13 @@ except Exception:
     _ScraplingFetcher = None
     HAS_SCRAPLING = False
 
+try:
+    from scrapling.fetchers import StealthyFetcher as _StealthyFetcher
+    HAS_STEALTHY = True
+except Exception:
+    _StealthyFetcher = None
+    HAS_STEALTHY = False
+
 
 class PageMetaParser(HTMLParser):
     def __init__(self, base_url):
@@ -85,7 +92,7 @@ class PageMetaParser(HTMLParser):
 
 
 def http_get_bytes(url, headers=None, timeout=18):
-    """v4.0 Scrapling-powered HTTP fetcher (falls back cleanly to urllib)."""
+    """v4.1 3-Tier Scrapling Fetcher (TLS Fetcher -> StealthyFetcher anti-bot -> urllib)."""
     if HAS_SCRAPLING and not url.startswith("https://api.github.com"):
         try:
             resp = _ScraplingFetcher.get(
@@ -95,14 +102,27 @@ def http_get_bytes(url, headers=None, timeout=18):
                 follow_redirects=True,
                 timeout=timeout,
             )
+            status = getattr(resp, "status", 200)
             body = getattr(resp, "body", None)
             if body is None and hasattr(resp, "text"):
                 body = resp.text.encode("utf-8", errors="ignore")
-            if body and len(body) > 0:
+            is_cf_block = body and (b"Just a moment..." in body[:2000] or b"cf-browser-verification" in body[:4000])
+            if status in (200, 201) and body and len(body) > 0 and not is_cf_block:
                 ctype = ""
                 if hasattr(resp, "headers") and isinstance(resp.headers, dict):
                     ctype = resp.headers.get("content-type") or resp.headers.get("Content-Type") or ""
                 return bytes(body), ctype
+        except Exception:
+            pass
+    # Tier 2: Escalate HTML page fetches to StealthyFetcher (Cloudflare / JS challenge bypass)
+    if HAS_STEALTHY and url.startswith("http") and not any(url.lower().endswith(ext) for ext in (".png", ".jpg", ".jpeg", ".webp", ".svg", ".gif")) and "api.github.com" not in url:
+        try:
+            resp = _StealthyFetcher.fetch(url, headless=True, network_idle=True)
+            body = getattr(resp, "body", None)
+            if body is None and hasattr(resp, "text"):
+                body = resp.text.encode("utf-8", errors="ignore")
+            if body and len(body) > 512:
+                return bytes(body), "text/html"
         except Exception:
             pass
     hdrs = {"User-Agent": USER_AGENT}

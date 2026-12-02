@@ -25,7 +25,18 @@ Chỉ cần đưa **1 link GitHub repo, bài blog, tên công cụ, hoặc tin c
 ```bash
 git clone https://github.com/duyzoz/skill-genvideo-.git
 cd skill-genvideo-
-python setup.py
+python3 setup.py   # trên Windows dùng: python setup.py
+```
+
+*(Kiểm tra toàn bộ hệ thống + chạy smoke-test thực tế)*:
+```bash
+.venv/bin/python .skill/scripts/doctor.py --smoke      # macOS/Linux
+.venv\Scripts\python.exe .skill\scripts\doctor.py --smoke  # Windows
+```
+
+*(Kiểm tra tự động chuẩn v6.0 trước khi render bất kỳ project nào)*:
+```bash
+python .skill/scripts/qa_audit.py --project <slug>
 ```
 
 *(Tùy chọn để dùng giọng Gemini `vi-vn-tutor-8`)*:

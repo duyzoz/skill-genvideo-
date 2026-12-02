@@ -56,6 +56,36 @@ def ensure_runtime_paths(ff_exe: str, studio_dir: str):
         os.environ["PATH"] = os.pathsep.join(extra) + os.pathsep + os.environ.get("PATH", "")
 
 
+def detect_safe_concurrency() -> int:
+    """Chooses safe Remotion browser concurrency by available RAM & CPU cores (prevents OOM on 8GB laptops)."""
+    cores = os.cpu_count() or 4
+    ram_gb = 16.0
+    try:
+        if os.name == "nt":
+            import ctypes
+            class MEMORYSTATUSEX(ctypes.Structure):
+                _fields_ = [
+                    ("dwLength", ctypes.c_ulong), ("dwMemoryLoad", ctypes.c_ulong),
+                    ("ullTotalPhys", ctypes.c_ulonglong), ("ullAvailPhys", ctypes.c_ulonglong),
+                    ("ullTotalPageFile", ctypes.c_ulonglong), ("ullAvailPageFile", ctypes.c_ulonglong),
+                    ("ullTotalVirtual", ctypes.c_ulonglong), ("ullAvailVirtual", ctypes.c_ulonglong),
+                    ("sullAvailExtendedVirtual", ctypes.c_ulonglong),
+                ]
+            stat = MEMORYSTATUSEX()
+            stat.dwLength = ctypes.sizeof(stat)
+            if ctypes.windll.kernel32.GlobalMemoryStatusEx(ctypes.byref(stat)):
+                ram_gb = stat.ullTotalPhys / (1024 ** 3)
+        elif hasattr(os, "sysconf"):
+            pages = os.sysconf("SC_PHYS_PAGES")
+            page_sz = os.sysconf("SC_PAGE_SIZE")
+            ram_gb = (pages * page_sz) / (1024 ** 3)
+    except Exception:
+        pass
+    if ram_gb <= 9.0 or cores <= 4:
+        return 2
+    return min(4, max(2, cores // 2))
+
+
 def main():
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8", errors="replace")
@@ -65,12 +95,13 @@ def main():
     ap.add_argument("--out", required=True, help="Output path (MUST end with RENDER/PRE_DONE.mp4)")
     ap.add_argument("--composition", default="MainVideo", help="Remotion composition ID")
     ap.add_argument("--studio-dir", default=default_studio)
-    ap.add_argument("--concurrency", type=int, default=4)
+    ap.add_argument("--concurrency", default="auto", help="Concurrency count or 'auto' (RAM-aware)")
     ap.add_argument("--crf", type=int, default=18)
     ap.add_argument("--qa-dir", default="", help="Directory for 9-frame QA contact sheet")
     ap.add_argument("--skip-render", action="store_true", help="Only run -14 LUFS master + QA on existing file")
     args = ap.parse_args()
 
+    conc = detect_safe_concurrency() if str(args.concurrency).lower() == "auto" else int(args.concurrency)
     out_mp4 = os.path.abspath(args.out)
     os.makedirs(os.path.dirname(out_mp4), exist_ok=True)
     ff = get_ffmpeg_exe()
@@ -86,7 +117,7 @@ def main():
             "src/index.ts",
             args.composition,
             out_mp4,
-            f"--concurrency={args.concurrency}",
+            f"--concurrency={conc}",
             f"--crf={args.crf}",
             "--log=info",
         ]

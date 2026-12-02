@@ -5,6 +5,8 @@
 *.key
 
 # Node & Python caches
+.venv/
+venv/
 node_modules/
 .skill/remotion_studio/node_modules/
 __pycache__/
