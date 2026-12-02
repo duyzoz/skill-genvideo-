@@ -309,6 +309,7 @@ def main():
     ap.add_argument("--script-json", required=True, help="JSON file with list of scene texts: [{\"id\": 1, \"text\": \"...\"}, ...]")
     ap.add_argument("--studio-dir", default=default_studio, help="Path to remotion_studio")
     ap.add_argument("--gap-sec", type=float, default=0.52, help="Natural transition breathing gap (includes Page-Peel Fold!)")
+    ap.add_argument("--skip-root-timeline", action="store_true", help="Write timeline.json ONLY to src/projects/<project>/timeline.json")
     args = ap.parse_args()
 
     ff = get_ffmpeg_exe()
@@ -440,7 +441,8 @@ def main():
     os.makedirs(proj_src_dir, exist_ok=True)
     tl_proj_path = os.path.join(proj_src_dir, "timeline.json")
     tl_root_path = os.path.join(args.studio_dir, "src", "timeline.json")
-    for p in (tl_proj_path, tl_root_path):
+    targets = [tl_proj_path] if args.skip_root_timeline else [tl_proj_path, tl_root_path]
+    for p in targets:
         with open(p, "w", encoding="utf-8") as f:
             json.dump(tl_obj, f, indent=2, ensure_ascii=False)
 

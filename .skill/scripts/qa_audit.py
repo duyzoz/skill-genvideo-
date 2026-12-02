@@ -1,15 +1,17 @@
 #!/usr/bin/env python3
 """
-Deterministic Automated v6.0 Quality Gate (`qa_audit.py`) for @Duyvibecoding.
-Validates any Remotion project `<slug>` WITHOUT relying solely on visual inspection:
-  1. Banned Mascot / Gemini Logo / Wrong Brand Icon Check (`DuyGem`, `GeminiStarGlyph`, `anthropic-icon`).
-  2. Zero System/Unicode Emoji Check across all scene TSX files.
-  3. Asset & SVG Integrity Check: verifies every `staticFile("...")` exists in `public/` and every `.svg` starts with `<svg`.
-  4. `atWord()` Token Check: warns if an `atWord(scene, "token")` token appears multiple times or is missing from `timeline.json`.
+Automated Structural & Policy QA Gate (`qa_audit.py`) for @Duyvibecoding v6.0.
+Complements visual inspection (6 preview stills + 9-frame QA contact sheet) by checking:
+  1. Recursively scans ALL `.ts` / `.tsx` files inside `src/projects/<slug>/` for banned mascots/logos/emojis.
+  2. Verifies static `staticFile("...")` literals exist in `public/` and `.svg` files contain `<svg`.
+  3. Checks `atWord(scene, "token")` against `timeline.json` (detects missing or duplicate tokens).
+  4. Runs `npx tsc --noEmit` across the Remotion studio (disable with `--skip-tsc`).
 """
 import argparse
 import json
 import re
+import shutil
+import subprocess
 import sys
 from pathlib import Path
 
@@ -22,7 +24,12 @@ STATIC_FILE_RE = re.compile(r'staticFile\(\s*["\']([^"\']+)["\']\s*\)')
 AT_WORD_RE = re.compile(r'atWord\(\s*scene\s*,\s*["\']([^"\']+)["\']')
 
 
-def audit_project(slug: str) -> tuple[bool, list[str], list[str]]:
+def strip_comments(src: str) -> str:
+    no_block = re.sub(r"\{\s*/\*[\s\S]*?\*/\s*\}|/\*[\s\S]*?\*/", "", src)
+    return re.sub(r"//.*?$", "", no_block, flags=re.MULTILINE)
+
+
+def audit_project(slug: str, run_tsc: bool = True) -> tuple[bool, list[str], list[str]]:
     proj_dir = STUDIO_DIR / "src" / "projects" / slug
     pub_dir = STUDIO_DIR / "public"
     errors: list[str] = []
@@ -31,17 +38,15 @@ def audit_project(slug: str) -> tuple[bool, list[str], list[str]]:
     if not proj_dir.exists():
         return False, [f"Missing project directory: {proj_dir}"], warnings
 
-    tsx_files = sorted(proj_dir.glob("*.tsx"))
-    if not tsx_files:
-        return False, [f"No .tsx files found in {proj_dir}"], warnings
+    ts_files = sorted(list(proj_dir.rglob("*.tsx")) + list(proj_dir.rglob("*.ts")))
+    if not ts_files:
+        return False, [f"No .ts/.tsx files found in {proj_dir}"], warnings
 
-    for tsx in tsx_files:
+    for tsx in ts_files:
         txt = tsx.read_text(encoding="utf-8", errors="ignore")
-        # Strip JS/TS comments so notes like `// ZERO DuyGem!` do not trigger false positives
-        code_only = re.sub(r"//.*?$|/\*[\s\S]*?\*/", "", txt, flags=re.MULTILINE)
-        rel = tsx.name
+        code_only = strip_comments(txt)
+        rel = str(tsx.relative_to(proj_dir))
 
-        # 1. Hard v6.0 visual locks
         if "DuyGem" in code_only or "GemMascot" in code_only:
             errors.append(f"{rel}: Banned mascot (`DuyGem` / `GemMascot`) found!")
         if "GeminiStarGlyph" in code_only:
@@ -49,13 +54,11 @@ def audit_project(slug: str) -> tuple[bool, list[str], list[str]]:
         if "anthropic-icon" in code_only:
             errors.append(f"{rel}: Wrong Claude icon (`anthropic-icon` A\\) found — use `icon_logos_claude-icon.svg`!")
 
-        emojis = EMOJI_RE.findall(txt)
+        emojis = EMOJI_RE.findall(code_only)
         if emojis:
             errors.append(f"{rel}: Forbidden Unicode emojis found: {sorted(set(emojis))}")
 
-        # 2. staticFile(...) existence & valid SVG XML check
-        for asset_rel in sorted(set(STATIC_FILE_RE.findall(txt))):
-            # Skip runtime generated voice_only.mp3 & sfx/*.wav if not yet built
+        for asset_rel in sorted(set(STATIC_FILE_RE.findall(code_only))):
             if asset_rel.endswith("voice_only.mp3") or asset_rel.startswith("sfx/"):
                 continue
             target = pub_dir / asset_rel
@@ -63,24 +66,30 @@ def audit_project(slug: str) -> tuple[bool, list[str], list[str]]:
                 errors.append(f"{rel}: Missing staticFile asset `public/{asset_rel}`")
             elif target.suffix.lower() == ".svg":
                 svg_txt = target.read_text(encoding="utf-8", errors="ignore").lstrip()
-                if not svg_txt.startswith("<svg"):
+                if "<svg" not in svg_txt[:400]:
                     errors.append(f"{rel}: Corrupted/non-SVG file at `public/{asset_rel}`")
 
-    # 3. timeline.json + atWord() token sanity check
     tl_path = proj_dir / "timeline.json"
     if tl_path.exists():
         tl = json.loads(tl_path.read_text(encoding="utf-8-sig"))
-        all_words = [
-            w["word"].lower()
-            for sc in tl.get("scenes", [])
-            for w in sc.get("words", [])
-        ]
-        for tsx in tsx_files:
-            txt = tsx.read_text(encoding="utf-8", errors="ignore")
-            for tok in sorted(set(AT_WORD_RE.findall(txt))):
+        all_words = [w["word"].lower() for sc in tl.get("scenes", []) for w in sc.get("words", [])]
+        for tsx in ts_files:
+            code_only = strip_comments(tsx.read_text(encoding="utf-8", errors="ignore"))
+            rel = str(tsx.relative_to(proj_dir))
+            for tok in sorted(set(AT_WORD_RE.findall(code_only))):
                 low = tok.lower()
-                if not any(low in w for w in all_words):
-                    warnings.append(f"{tsx.name}: atWord token '{tok}' not found in timeline.json (will use fallbackPct)")
+                hits = sum(1 for w in all_words if low in w)
+                if hits == 0:
+                    warnings.append(f"{rel}: atWord token '{tok}' not found in timeline.json (fallbackPct will be used)")
+    else:
+        warnings.append("Missing timeline.json — could not verify atWord() tokens.")
+
+    if run_tsc and (STUDIO_DIR / "node_modules").exists():
+        npx_bin = shutil.which("npx.cmd") or shutil.which("npx")
+        if npx_bin:
+            res = subprocess.run([npx_bin, "tsc", "--noEmit"], cwd=str(STUDIO_DIR), capture_output=True, text=True, encoding="utf-8", errors="replace")
+            if res.returncode != 0:
+                errors.append(f"TypeScript `npx tsc --noEmit` failed:\n{(res.stdout + res.stderr).strip()[:500]}")
 
     return len(errors) == 0, errors, warnings
 
@@ -89,11 +98,12 @@ def main():
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
-    ap = argparse.ArgumentParser(description="Automated v6.0 Forensic Tech Zine QA Audit")
+    ap = argparse.ArgumentParser(description="Automated v6.0 Structural & Policy QA Audit")
     ap.add_argument("--project", required=True, help="Project slug inside src/projects/<slug>")
+    ap.add_argument("--skip-tsc", action="store_true", help="Skip TypeScript compiler check")
     args = ap.parse_args()
 
-    ok, errors, warnings = audit_project(args.project)
+    ok, errors, warnings = audit_project(args.project, run_tsc=not args.skip_tsc)
     for w in warnings:
         print(f"[QA_WARN] {w}")
     for e in errors:

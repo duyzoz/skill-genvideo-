@@ -565,6 +565,11 @@ def main():
         default=[],
         help="Repeatable 'URL||EXACT PHRASE||tag' for 0.0px DOM-exact scrolled highlight capture",
     )
+    ap.add_argument(
+        "--allow-partial",
+        action="store_true",
+        help="Exit 0 even if requested icons or DOM highlight captures failed (otherwise exits 1 on fatal asset failure)",
+    )
     args = ap.parse_args()
 
     asset_dir = os.path.abspath(args.asset_dir)
@@ -642,6 +647,23 @@ def main():
         if download_file(f"https://cdn.simpleicons.org/{slug}", svg_dst, min_bytes=120):
             report["brand_svgs"].append(svg_dst)
 
+    fatal_failures = []
+    warnings = []
+    if args.url.strip() not in ("", "-") and not report["pages"] and not report["screenshots"]:
+        fatal_failures.append(f"primary_url_unreachable:{args.url}")
+    for ev in report["dom_evidence"]:
+        if not ev["ok"]:
+            fatal_failures.append(f"dom_capture_failed:{ev['tag']}:{ev.get('error')}")
+        elif not ev["matched"]:
+            warnings.append(f"dom_phrase_unmatched:{ev['tag']}")
+    for err in report["errors"]:
+        if err.startswith("iconify_failed:"):
+            fatal_failures.append(err)
+        else:
+            warnings.append(err)
+
+    report["fatal_failures"] = fatal_failures
+    report["warnings"] = warnings
     report_path = os.path.join(raw_dir, "evidence_manifest.json")
     with open(report_path, "w", encoding="utf-8") as f:
         json.dump(report, f, indent=2, ensure_ascii=False)
@@ -650,11 +672,15 @@ def main():
         json.dump(report, f, indent=2, ensure_ascii=False)
 
     print(
-        f"[HARVEST_EVIDENCE v3] Browser={report['browser_used']} | Screenshots={len(report['screenshots'])} "
-        f"| DOM_Evidence={len(report['dom_evidence'])} | IconifySVGs={len(report['iconify_svgs'])} | SimpleIcons={len(report['brand_svgs'])}",
+        f"[HARVEST_EVIDENCE v4] Browser={report['browser_used']} | Screenshots={len(report['screenshots'])} "
+        f"| DOM_Evidence={len(report['dom_evidence'])} | IconifySVGs={len(report['iconify_svgs'])} "
+        f"| Fatal={len(fatal_failures)} | Warnings={len(warnings)}",
         flush=True,
     )
-    print(f"[HARVEST_EVIDENCE v3] Manifest: {report_path}", flush=True)
+    print(f"[HARVEST_EVIDENCE v4] Manifest: {report_path}", flush=True)
+    if fatal_failures and not args.allow_partial:
+        print(f"[HARVEST_FATAL] Required evidence/icons failed: {fatal_failures} (pass --allow-partial to continue anyway)", file=sys.stderr, flush=True)
+        sys.exit(1)
 
 
 if __name__ == "__main__":

@@ -57,9 +57,9 @@ def ensure_runtime_paths(ff_exe: str, studio_dir: str):
 
 
 def detect_safe_concurrency() -> int:
-    """Chooses safe Remotion browser concurrency by available RAM & CPU cores (prevents OOM on 8GB laptops)."""
+    """Chooses conservative Remotion browser concurrency based on FREE available RAM & CPU cores."""
     cores = os.cpu_count() or 4
-    ram_gb = 16.0
+    avail_gb = 6.0  # conservative default if OS probe is unavailable
     try:
         if os.name == "nt":
             import ctypes
@@ -74,16 +74,30 @@ def detect_safe_concurrency() -> int:
             stat = MEMORYSTATUSEX()
             stat.dwLength = ctypes.sizeof(stat)
             if ctypes.windll.kernel32.GlobalMemoryStatusEx(ctypes.byref(stat)):
-                ram_gb = stat.ullTotalPhys / (1024 ** 3)
-        elif hasattr(os, "sysconf"):
-            pages = os.sysconf("SC_PHYS_PAGES")
-            page_sz = os.sysconf("SC_PAGE_SIZE")
-            ram_gb = (pages * page_sz) / (1024 ** 3)
+                avail_gb = stat.ullAvailPhys / (1024 ** 3)
+        elif os.path.exists("/proc/meminfo"):
+            with open("/proc/meminfo", "r", encoding="utf-8") as mf:
+                for line in mf:
+                    if line.startswith("MemAvailable:"):
+                        kb = float(line.split()[1])
+                        avail_gb = kb / (1024 ** 2)
+                        break
     except Exception:
         pass
-    if ram_gb <= 9.0 or cores <= 4:
+    if avail_gb <= 6.5 or cores <= 4:
         return 2
+    if avail_gb <= 12.0:
+        return min(3, cores)
     return min(4, max(2, cores // 2))
+
+
+def run_ffmpeg_checked(cmd, desc: str):
+    """Runs FFmpeg cleanly while surfacing the tail of stderr on failure instead of swallowing errors."""
+    res = subprocess.run(cmd, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True, errors="replace")
+    if res.returncode != 0:
+        tail = "\n".join((res.stderr or "").splitlines()[-20:])
+        raise RuntimeError(f"FFmpeg failed during `{desc}` (exit {res.returncode}):\n{tail}")
+    return res
 
 
 def main():
@@ -126,10 +140,17 @@ def main():
         print("[FINALIZE_RENDER] Launching Remotion render:", " ".join(cmd), flush=True)
         subprocess.run(cmd, cwd=args.studio_dir, check=True)
 
+    # Verify raw render actually contains video 9:16 + audio track BEFORE running loudnorm!
+    pre_info = probe_video(ff, out_mp4)
+    if pre_info["width"] != 1080 or pre_info["height"] != 1920:
+        raise RuntimeError(f"VERTICAL 9:16 LOCK VIOLATED before mastering: {pre_info}")
+    if not pre_info["has_audio"]:
+        raise RuntimeError(f"Rendered MP4 `{out_mp4}` has NO audio track! Check <Audio> tags and public/ audio files.")
+
     # Lossless-video broadcast EBU R128 -14 LUFS / -1.5 dBTP mastering pass (1-2s, zero video re-encode)
     tmp_mp4 = out_mp4 + ".mastering.mp4"
     print("[FINALIZE_RENDER] Mastering audio to TikTok broadcast -14 LUFS / -1.5 dBTP (lossless video copy)...", flush=True)
-    subprocess.run(
+    run_ffmpeg_checked(
         [
             ff,
             "-y",
@@ -147,9 +168,7 @@ def main():
             "+faststart",
             tmp_mp4,
         ],
-        stdout=subprocess.DEVNULL,
-        stderr=subprocess.DEVNULL,
-        check=True,
+        "EBU R128 -14 LUFS audio master",
     )
     shutil.move(tmp_mp4, out_mp4)
 
@@ -159,9 +178,12 @@ def main():
     p = subprocess.run(
         [ff, "-i", out_mp4, "-f", "f32le", "-ac", "1", "-ar", "24000", "-"],
         stdout=subprocess.PIPE,
-        stderr=subprocess.DEVNULL,
-        check=True,
+        stderr=subprocess.PIPE,
+        check=False,
     )
+    if p.returncode != 0 or not p.stdout:
+        tail = "\n".join((p.stderr.decode("utf-8", errors="replace")).splitlines()[-15:])
+        raise RuntimeError(f"Failed to decode audio PCM from `{out_mp4}`:\n{tail}")
     arr = np.frombuffer(p.stdout, dtype=np.float32)
     info["audio_rms_db"] = round(float(20 * np.log10(np.sqrt(np.mean(arr ** 2)) + 1e-9)), 1)
     info["audio_peak_db"] = round(float(20 * np.log10(np.max(np.abs(arr)) + 1e-9)), 2)
@@ -181,11 +203,9 @@ def main():
     imgs = []
     for i, t in enumerate(times, 1):
         fp = os.path.join(qa_dir, f"qa_{i}.png")
-        subprocess.run(
+        run_ffmpeg_checked(
             [ff, "-y", "-ss", str(t), "-i", out_mp4, "-frames:v", "1", "-q:v", "2", fp],
-            stdout=subprocess.DEVNULL,
-            stderr=subprocess.DEVNULL,
-            check=True,
+            f"QA frame extraction t={t}s",
         )
         imgs.append(Image.open(fp).resize((360, 640), Image.LANCZOS))
 

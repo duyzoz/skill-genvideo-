@@ -63,13 +63,15 @@ Mọi AI Agent đọc repo này đều bị khóa cứng bởi `CLAUDE.md`, `AGE
    - Chuyển cảnh **Dây chỉ đỏ ghim đinh tán** & **Lật góc giấy Page-Peel Fold** (cấm vỡ pixel, cấm macOS chrome/Suck/Dock).
    - **Cấm tuyệt 100% System/Unicode Emojis**.
 5. **Sound Độc Bản 1-of-1**: 52 Analog Foley (`paper_rip`, `washi_tape`, `red_pen_circle`, `pin_tack`, `page_peel`, `scissor_snip`, `dot_matrix_print`, `clockwork_tick`, `ink_scratch_short`, `brass_bell_ping`, `reel_rewind`, `sub_ink_drop`) + **`bgm_forensic_clockwork.wav`** (`96 BPM` D-Dorian felt-piano & đồng hồ cơ).
-6. **Chạy pipeline chuẩn 4 bước**:
+6. **Chạy pipeline chuẩn 5 bước**:
    ```bash
    python .skill/scripts/harvest_web_evidence.py "<URL>" "<Project>/ASSET" --icons "logos:claude-icon,logos:github-icon"
    python .skill/scripts/auto_voice_gemini.py --script-json "<Project>/ASSET/script.json" --out-dir "<Project>/VOICE"
    python .skill/scripts/build_voice_timeline.py --project "<slug>" --voice-dir "<Project>/VOICE" --script-json "<Project>/ASSET/script.json"
-   python .skill/scripts/finalize_render.py --out "<Project>/RENDER/PRE_DONE.mp4" --composition "<CompId>"
+   python .skill/scripts/qa_audit.py --project "<slug>"
+   python .skill/scripts/finalize_render.py --out "<Project>/RENDER/PRE_DONE.mp4" --composition "<CompId>" --concurrency auto
    ```
+   *(Ghi chú: `--concurrency auto` tự đo RAM khả dụng; nếu mở nhiều app nặng hoặc máy yếu hãy truyền `--concurrency 1` hoặc `--concurrency 2`. Thêm `--allow-partial` cho `harvest_web_evidence.py` nếu muốn chạy tiếp dù một trang chặn ảnh.)*
 
 ---
 
